@@ -1,0 +1,501 @@
+/* ==========================================================================
+   GREIGE STUDIO — Home Page Styles (index.html only)
+   3 Sections: Clean Full-Bleed Nail Salon Hero, Borderless Gallery, Visit Us
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Clean Full-Bleed Nail Studio Hero Banner
+   -------------------------------------------------------------------------- */
+
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  padding-top: calc(var(--header-height) + var(--space-lg));
+  padding-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-text);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.78) contrast(1.04) sepia(0.08);
+  transform: scale(1.02);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at center, rgba(59, 51, 43, 0.52) 0%, rgba(59, 51, 43, 0.74) 100%),
+    linear-gradient(180deg, rgba(59, 51, 43, 0.42) 0%, rgba(59, 51, 43, 0.34) 50%, rgba(59, 51, 43, 0.65) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+  color: var(--color-canvas);
+}
+
+.hero-location {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-greige-light);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.hero-logo-wrap {
+  margin: 0 auto clamp(1.5rem, 3vw, 2.25rem);
+  width: min(580px, 84vw);
+}
+
+.hero-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 24px rgba(59, 51, 43, 0.32));
+}
+
+.hero-sr-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.1vw, 2.55rem);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.025em;
+  line-height: 1.35;
+  color: var(--color-canvas);
+  text-shadow: 0 2px 18px rgba(59, 51, 43, 0.35);
+  margin-bottom: clamp(2.1rem, 4vw, 3rem);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. Studio Gallery Section (Clean Borderless Lookbook)
+   -------------------------------------------------------------------------- */
+
+.gallery-section {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  background-color: var(--color-canvas);
+}
+
+.gallery-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.gallery-heading-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-note {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-greige-dark);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(1rem, 2.2vw, 1.85rem);
+}
+
+.gallery-item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.gallery-item-1 {
+  grid-column: span 5;
+  aspect-ratio: 4 / 5;
+}
+
+.gallery-item-2 {
+  grid-column: span 7;
+  aspect-ratio: 16 / 11;
+  align-self: end;
+}
+
+.gallery-item-3 {
+  grid-column: span 4;
+  aspect-ratio: 3 / 4;
+}
+
+.gallery-item-4 {
+  grid-column: span 4;
+  aspect-ratio: 3 / 4;
+}
+
+.gallery-item-5 {
+  grid-column: span 4;
+  aspect-ratio: 3 / 4;
+}
+
+.gallery-item-6 {
+  grid-column: span 12;
+  aspect-ratio: 21 / 9;
+}
+
+.gallery-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-align: left;
+}
+
+.gallery-index {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  padding: 0.25rem 0.6rem;
+  background-color: rgba(250, 248, 245, 0.9);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88) contrast(1.02) sepia(0.05);
+  transition: transform var(--duration-slow) var(--ease-editorial),
+              filter var(--duration-base) var(--ease-editorial);
+}
+
+.gallery-caption-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(59, 51, 43, 0) 0%, rgba(59, 51, 43, 0.78) 100%);
+  color: var(--color-canvas);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-editorial);
+}
+
+/* --------------------------------------------------------------------------
+   Custom Minimalist Lightbox Modal
+   -------------------------------------------------------------------------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  background-color: rgba(59, 51, 43, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-fast) var(--ease-editorial),
+              visibility var(--duration-fast) var(--ease-editorial);
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-stage {
+  position: relative;
+  max-width: min(1040px, 92vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-greige-light);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.75rem;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(250, 248, 245, 0.12);
+  color: var(--color-canvas);
+  font-size: 1.65rem;
+  line-height: 1;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+              color var(--duration-fast) var(--ease-editorial);
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(250, 248, 245, 0.12);
+  color: var(--color-canvas);
+  font-size: 1.45rem;
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+              color var(--duration-fast) var(--ease-editorial);
+}
+
+.lightbox-prev {
+  left: 1.5rem;
+}
+
+.lightbox-next {
+  right: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Visit Us Section (#visit-us) — Full-Width Clean Google Maps Showcase
+   -------------------------------------------------------------------------- */
+
+.visit-section {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  background-color: var(--color-surface);
+  scroll-margin-top: var(--header-height);
+}
+
+.visit-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.visit-heading-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.visit-map-link {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-greige-dark);
+}
+
+.visit-map-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 54vh, 540px);
+  background-color: var(--color-greige-light);
+  overflow: hidden;
+}
+
+.visit-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ==========================================================================
+   Hover Transitions (Pointer Devices Only)
+   ========================================================================== */
+
+@media (hover: hover) {
+  .gallery-trigger:hover .gallery-image {
+    transform: scale(1.045);
+    filter: saturate(0.96) contrast(1.04) sepia(0.02);
+  }
+
+  .gallery-trigger:hover .gallery-caption-bar {
+    opacity: 1;
+  }
+
+  .visit-map-link:hover {
+    color: var(--color-text);
+  }
+
+  .lightbox-close:hover,
+  .lightbox-nav:hover {
+    background-color: var(--color-greige-light);
+    color: var(--color-text);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Non-Nested Standard Media Queries)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .gallery-item-1 {
+    grid-column: span 6;
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery-item-2 {
+    grid-column: span 6;
+    aspect-ratio: 4 / 5;
+    align-self: stretch;
+  }
+
+  .gallery-item-3,
+  .gallery-item-4,
+  .gallery-item-5 {
+    grid-column: span 4;
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery-item-6 {
+    grid-column: span 12;
+    aspect-ratio: 16 / 9;
+  }
+
+  .visit-map-frame {
+    height: 420px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-section {
+    min-height: 92svh;
+    padding-top: calc(var(--header-height-mobile) + var(--space-md));
+    padding-bottom: var(--space-lg);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .gallery-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .gallery-item-1,
+  .gallery-item-2,
+  .gallery-item-3,
+  .gallery-item-4,
+  .gallery-item-5,
+  .gallery-item-6 {
+    grid-column: span 1;
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery-item-6 {
+    aspect-ratio: 16 / 10;
+  }
+
+  .visit-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .visit-map-frame {
+    height: 340px;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 1.5rem;
+    transform: none;
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 56px);
+  }
+
+  .lightbox-next {
+    right: calc(50% - 56px);
+  }
+}

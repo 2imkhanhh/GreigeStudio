@@ -1,0 +1,107 @@
+/* ==========================================================================
+   GREIGE STUDIO — Policy Page Styles (policy.html only)
+   Clean Centered Editorial Reading Column with Minimal Dividers
+   ========================================================================== */
+
+.policy-section {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  background-color: var(--color-canvas);
+}
+
+.policy-column {
+  max-width: var(--reading-max);
+  margin: 0 auto;
+}
+
+.policy-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.policy-block {
+  padding: clamp(1.75rem, 3vw, 2.4rem) clamp(0.75rem, 2vw, 1.5rem);
+  border-bottom: var(--hairline);
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 0.75rem 1.75rem;
+  align-items: baseline;
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.policy-block:last-child {
+  border-bottom: 0;
+}
+
+.policy-number {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-greige-dark);
+}
+
+.policy-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-text);
+  margin-bottom: 0.85rem;
+}
+
+.policy-text {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--color-text-muted);
+}
+
+.policy-text + .policy-text {
+  margin-top: 0.95rem;
+}
+
+.policy-closing-section {
+  padding: var(--space-lg) 0 var(--space-xl);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.policy-closing-statement {
+  max-width: 720px;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: var(--ls-editorial);
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Hover States (Pointer Devices Only)
+   ========================================================================== */
+
+@media (hover: hover) {
+  .policy-block:hover {
+    background-color: var(--color-surface);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Non-Nested Standard Media Queries)
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .policy-block {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .policy-number {
+    font-size: 1.4rem;
+  }
+}

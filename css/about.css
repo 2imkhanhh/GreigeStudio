@@ -1,0 +1,147 @@
+/* ==========================================================================
+   GREIGE STUDIO — About Us Page Styles (about.html only)
+   Clean Borderless Magazine-Style Story Layout
+   ========================================================================== */
+
+.about-story-section {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  background-color: var(--color-canvas);
+}
+
+.about-spread {
+  align-items: center;
+}
+
+.about-spread-secondary {
+  margin-top: var(--space-xl);
+}
+
+.about-figure {
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.about-figure-tall {
+  aspect-ratio: 4 / 5;
+}
+
+.about-figure-wide {
+  aspect-ratio: 5 / 4;
+}
+
+.about-editorial-copy {
+  padding-left: clamp(0rem, 3.5vw, 3.25rem);
+}
+
+.about-editorial-copy-left {
+  padding-left: 0;
+  padding-right: clamp(0rem, 3.5vw, 3.25rem);
+}
+
+.about-lead-statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--color-text);
+  margin-bottom: 1.65rem;
+}
+
+.about-paragraph {
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.88;
+  color: var(--color-text-muted);
+}
+
+.about-paragraph + .about-paragraph {
+  margin-top: 1.5rem;
+}
+
+.about-rule {
+  display: none;
+}
+
+/* Signature Closing Banner */
+.about-signature-section {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.about-signature-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.5rem, 3vw, 2.5rem);
+  background-color: var(--color-canvas);
+}
+
+.about-signature-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.4vw, 2.8rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.about-signature-brand {
+  margin-top: 1.1rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-greige-dark);
+}
+
+.about-signature-actions {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Non-Nested Standard Media Queries)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .about-editorial-copy,
+  .about-editorial-copy-left {
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: var(--space-md);
+  }
+
+  .about-spread-secondary .about-col-copy {
+    order: 2;
+  }
+
+  .about-spread-secondary .about-col-media {
+    order: 1;
+  }
+
+  .about-figure-tall,
+  .about-figure-wide {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-figure-tall,
+  .about-figure-wide {
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-signature-actions {
+    flex-direction: column;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

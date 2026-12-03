@@ -1,0 +1,76 @@
+/* ==========================================================================
+   GREIGE STUDIO — Design Tokens & Custom Properties
+   Strictly built around the 2 primary brand colors from logo1.svg & logo2.svg
+   ========================================================================== */
+
+:root {
+  /* Primary Brand Colors */
+  --color-greige-dark: #716353;
+  --color-greige-light: #D6D0C6;
+
+  /* Supporting Neutrals (High-Contrast Readability & Surface Hierarchy) */
+  --color-canvas: #FAF8F5;
+  --color-surface: #F2EFE9;
+  --color-text: #3B332B;
+  --color-text-muted: #594F44;
+  --color-text-soft: #6C5F50;
+  --color-border: rgba(113, 99, 83, 0.16);
+  --color-border-strong: rgba(113, 99, 83, 0.28);
+  --color-border-light: rgba(214, 208, 198, 0.35);
+  --color-border-on-dark: rgba(214, 208, 198, 0.22);
+  --color-text-on-dark: #FAF8F5;
+  --color-text-on-dark-muted: #D6D0C6;
+
+  /* Typography Families */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale */
+  --fs-hero: clamp(2.35rem, 4.6vw, 4.1rem);
+  --fs-h1: clamp(2.2rem, 4vw, 3.6rem);
+  --fs-h2: clamp(1.75rem, 3vw, 2.65rem);
+  --fs-h3: clamp(1.3rem, 1.9vw, 1.65rem);
+  --fs-lead: clamp(1.0625rem, 1.28vw, 1.1875rem);
+  --fs-body: clamp(0.9688rem, 1vw, 1.0313rem);
+  --fs-sm: 0.9063rem;
+  --fs-xs: 0.8125rem;
+  --fs-micro: 0.75rem;
+
+  /* Letter Spacing */
+  --ls-tight: 0.015em;
+  --ls-editorial: 0.12em;
+  --ls-wide: 0.18em;
+
+  /* Fluid Spacing Scale */
+  --space-2xs: 0.5rem;
+  --space-xs: 0.95rem;
+  --space-sm: 1.35rem;
+  --space-md: clamp(1.85rem, 3.2vw, 2.85rem);
+  --space-lg: clamp(3.25rem, 5.8vw, 5.25rem);
+  --space-xl: clamp(4.75rem, 8.5vw, 7.75rem);
+
+  /* Layout Dimensions */
+  --header-height: 88px;
+  --header-height-mobile: 74px;
+  --container-max: 1280px;
+  --reading-max: 820px;
+
+  /* Borders & Radii */
+  --hairline: 1px solid var(--color-border);
+  --hairline-strong: 1px solid var(--color-border-strong);
+  --hairline-light: 1px solid var(--color-border-light);
+  --hairline-on-dark: 1px solid var(--color-border-on-dark);
+  --radius-none: 0px;
+
+  /* Motion & Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 240ms;
+  --duration-base: 420ms;
+  --duration-slow: 760ms;
+
+  /* Z-Index Layers */
+  --z-header: 900;
+  --z-drawer-backdrop: 950;
+  --z-drawer: 1000;
+  --z-lightbox: 1100;
+}

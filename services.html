@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services &amp; Menu - GREIGE STUDIO | Danville, CA</title>
+  <meta name="description"
+    content="Explore Greige Studio's curated menu of signature manicures, gel nail enhancements, nail art, pedicures, and kids services in Danville, California.">
+
+  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 Grid / Container CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Studio Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/services.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Greige Studio Home">
+        <img src="assets/logo2.svg" alt="GREIGE STUDIO" class="brand-logo">
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link-item">Home</a></li>
+          <li><a href="about.html" class="nav-link-item">About Us</a></li>
+          <li><a href="services.html" class="nav-link-item is-active" aria-current="page">Services</a></li>
+          <li><a href="faq.html" class="nav-link-item">FAQ</a></li>
+          <li><a href="policy.html" class="nav-link-item">Policy</a></li>
+          <li><a href="contact.html" class="nav-link-item">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
+        aria-controls="mobile-drawer" aria-expanded="false">
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Responsive Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer-top">
+        <img src="assets/logo2.svg" alt="GREIGE STUDIO" class="mobile-drawer-logo">
+        <button type="button" class="mobile-drawer-close" id="mobile-drawer-close"
+          aria-label="Close navigation menu">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">About Us</a></li>
+        <li class="mobile-nav-item"><a href="services.html" class="mobile-nav-link is-active"
+            aria-current="page">Services</a></li>
+        <li class="mobile-nav-item"><a href="faq.html" class="mobile-nav-link">FAQ</a></li>
+        <li class="mobile-nav-item"><a href="policy.html" class="mobile-nav-link">Policy</a></li>
+        <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+    <div class="mobile-drawer-footer">
+      <span>207 Sycamore Valley Rd W, Danville, CA 94526</span>
+      <a href="tel:+19258371471" class="mobile-drawer-contact-link">(925) 837-1471</a>
+      <span>Mon – Sat: 10AM – 7PM &middot; Sun: Closed</span>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- Page Intro -->
+    <section class="page-intro-header">
+      <div class="container reveal">
+        <span class="eyebrow eyebrow-centered">Curated Treatments</span>
+        <h1 class="page-intro-title">Services</h1>
+        <p class="page-intro-subtitle">
+          Thoughtfully crafted nail care using modern, acrylic-free, low-odor formulas in an unhurried sanctuary.
+        </p>
+      </div>
+    </section>
+
+    <!-- Category Filter Bar -->
+    <nav class="services-filter-bar" aria-label="Service categories">
+      <div class="container">
+        <div class="filter-pills" role="tablist" aria-label="Filter services by category">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab"
+            aria-selected="true">All</button>
+          <button type="button" class="filter-pill" data-filter="manicure" role="tab"
+            aria-selected="false">Manicure</button>
+          <button type="button" class="filter-pill" data-filter="gel-enhancement" role="tab" aria-selected="false">Gel
+            Nail Enhancement</button>
+          <button type="button" class="filter-pill" data-filter="additional" role="tab" aria-selected="false">Additional
+            Services</button>
+          <button type="button" class="filter-pill" data-filter="pedicure" role="tab"
+            aria-selected="false">Pedicure</button>
+          <button type="button" class="filter-pill" data-filter="kids" role="tab" aria-selected="false">Kids
+            Services</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Spa Menu Sections -->
+    <section class="services-menu-section" aria-label="Full Service Menu">
+      <div class="container">
+        <div class="services-menu-wrapper">
+
+          <!-- 1. MANICURE -->
+          <article class="service-category reveal" data-category="manicure" id="manicure">
+            <header class="category-header">
+              <div class="category-title-group">
+                <span class="category-index">01</span>
+                <h2 class="category-title">Manicure</h2>
+              </div>
+              <span class="category-subtitle">Hand &amp; Cuticle Care</span>
+            </header>
+
+            <div class="menu-subgroup menu-subgroup-box">
+              <h3 class="menu-subgroup-title">Add-ons / Options</h3>
+              <ul class="menu-list">
+                <li class="menu-item-compact">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name">Gel polish</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$15</span>
+                  </div>
+                </li>
+                <li class="menu-item-compact">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name">French tip</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$10+</span>
+                  </div>
+                </li>
+                <li class="menu-item-compact">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name">Artificial nails removal with service only</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$15</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="menu-subgroup">
+              <h3 class="menu-subgroup-title">Signature Treatments</h3>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name-signature">THE NATURAL</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$50</span>
+                  </div>
+                  <p class="menu-item-desc">Cuticle care - nail trim &amp; shape - sea salt - massage cream - collagen
+                    gloves - 4 minutes massage - hot towel - regular polish</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name-signature">THE ESSENCE</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$70</span>
+                  </div>
+                  <p class="menu-item-desc">Cuticle care - nail trim &amp; shape - sea salt - VOESH sugar scrub, cream
+                    mask, massage butter, collagen gloves - 6 minutes massage - hot towel wrap - regular polish</p>
+                </li>
+                <li class="menu-item menu-item-featured">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name-signature">THE GREIGE</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$90</span>
+                  </div>
+                  <p class="menu-item-desc">Cuticle care - nail trim &amp; shape - ORGANIC sea salt, sugar scrub, mud
+                    mask, massage cream - collagen gloves - steam treatment - 10 minutes with candle oil massage - hot
+                    towel wrap - regular polish</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name-signature">POLISH CHANGE</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$30</span>
+                  </div>
+                  <p class="menu-item-desc">Nail trim &amp; shape - moisturizing oil - regular polish</p>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 2. GEL NAIL ENHANCEMENT -->
+          <article class="service-category reveal" data-category="gel-enhancement" id="gel-enhancement">
+            <header class="category-header">
+              <div class="category-title-group">
+                <span class="category-index">02</span>
+                <h2 class="category-title">Gel Nail Enhancement</h2>
+              </div>
+              <span class="category-subtitle">Acrylic-Free Soft Gel &amp; Builder Systems</span>
+            </header>
+
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Artificial nails removal with service only</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$15</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Long length</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$10</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">French tip</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$15+</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Gel X</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$85</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Builder Gel &amp; TAP Gel Overlay</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$80</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Builder Gel &amp; TAP GEL with tips</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$90</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Fill Gel X</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$80</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Fill Builder Gel &amp; TAP Gel</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$80</span>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- 3. ADDITIONAL SERVICES -->
+          <article class="service-category reveal" data-category="additional" id="additional">
+            <header class="category-header">
+              <div class="category-title-group">
+                <span class="category-index">03</span>
+                <h2 class="category-title">Additional Services</h2>
+              </div>
+              <span class="category-subtitle">NAILS ART &amp; EXTRAS</span>
+            </header>
+
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Chrome Nails</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$20</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Cat Eye Nails</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$20</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Ombre Nails</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$20</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Simple Design</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$20+</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Complex Design</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$40+</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Artificial removal without service</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$30</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Nail repair</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$10</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Shiny buff</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$10</span>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- 4. PEDICURE -->
+          <article class="service-category reveal" data-category="pedicure" id="pedicure">
+            <header class="category-header">
+              <div class="category-title-group">
+                <span class="category-index">04</span>
+                <h2 class="category-title">Pedicure</h2>
+              </div>
+              <span class="category-subtitle">Restorative Foot Rituals</span>
+            </header>
+
+            <div class="menu-subgroup menu-subgroup-box">
+              <h3 class="menu-subgroup-title">Add-ons / Options</h3>
+              <ul class="menu-list">
+                <li class="menu-item-compact">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name">Gel polish</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$15</span>
+                  </div>
+                </li>
+                <li class="menu-item-compact">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name">French tip</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$10+</span>
+                  </div>
+                </li>
+                <li class="menu-item-compact">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name">Callus treatment</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$15</span>
+                  </div>
+                </li>
+                <li class="menu-item-compact">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name">Extra massage</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$2/min</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="menu-subgroup">
+              <h3 class="menu-subgroup-title">Signature Treatments</h3>
+              <ul class="menu-list">
+                <li class="menu-item">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name-signature">THE NATURAL</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$65</span>
+                  </div>
+                  <p class="menu-item-desc">Cuticle care - nail trim &amp; shape - sea salt - sugar scrub - heel scrub -
+                    collagen socks - 6 minutes massage - hot towel - regular polish</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name-signature">THE ESSENCE</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$90</span>
+                  </div>
+                  <p class="menu-item-desc">Cuticle care - nail trim &amp; shape - VOESH sea salt, sugar scrub, mud
+                    masque, massage butter - heel scrub, collagen socks - 10 minutes massage - hot stone - hot towel
+                    wrap - nail polish</p>
+                </li>
+                <li class="menu-item menu-item-featured">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name-signature">THE GREIGE</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$110</span>
+                  </div>
+                  <p class="menu-item-desc">Cuticle care - nail trim &amp; shape - ORGANIC sea salt, bath bomb, sugar
+                    scrub, mud mask, massage cream - heel scrub - collagen socks - steam treatment - 15 minutes with
+                    candle oil and hot stone massage - hot towel wrap - nail polish</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-head">
+                    <span class="menu-item-name-signature">POLISH CHANGE</span>
+                    <span class="menu-item-leader" aria-hidden="true"></span>
+                    <span class="menu-item-price">$30</span>
+                  </div>
+                  <p class="menu-item-desc">Nail trim &amp; shape - moisturizing oil - regular polish</p>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 5. KIDS SERVICES -->
+          <article class="service-category reveal" data-category="kids" id="kids">
+            <header class="category-header">
+              <div class="category-title-group">
+                <span class="category-index">05</span>
+                <h2 class="category-title">Kids Services</h2>
+              </div>
+              <span class="category-subtitle">10 &amp; Under</span>
+            </header>
+
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">Gel polish</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$15</span>
+                </div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name-signature">MANICURE</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$25</span>
+                </div>
+                <p class="menu-item-desc">Nail trim &amp; shape - light cuticle care - massage cream - regular polish
+                </p>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name-signature">PEDICURE</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$35</span>
+                </div>
+                <p class="menu-item-desc">Nail trim &amp; shape - light cuticle care - massage cream - regular polish
+                </p>
+              </li>
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name-signature">POLISH CHANGE</span>
+                  <span class="menu-item-leader" aria-hidden="true"></span>
+                  <span class="menu-item-price">$15</span>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Booking CTA -->
+    <section class="services-closing-note">
+      <div class="container reveal">
+        <p class="services-closing-text">Ready for a moment just for you?</p>
+        <p class="services-closing-sub">Call or text (925) 837-1471 or send us a message to reserve your appointment.
+        </p>
+        <a href="contact.html" class="btn-editorial">Book or Inquire</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Cohesive Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="footer-brand-block">
+              <a href="index.html" aria-label="Greige Studio Home">
+                <img src="assets/logo1.svg" alt="GREIGE STUDIO" class="footer-logo">
+              </a>
+              <p class="footer-tagline">A Little Space. A Moment Just for You.</p>
+              <p class="footer-subnote">Modern minimalist nail care in Danville, California — acrylic-free, low-odor,
+                and thoughtfully unhurried.</p>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3 footer-col-group">
+            <h3 class="footer-col-title">Navigation</h3>
+            <ul class="footer-nav-list">
+              <li><a href="index.html" class="footer-nav-link">Home</a></li>
+              <li><a href="about.html" class="footer-nav-link">About Us</a></li>
+              <li><a href="services.html" class="footer-nav-link">Services</a></li>
+              <li><a href="faq.html" class="footer-nav-link">FAQ</a></li>
+              <li><a href="policy.html" class="footer-nav-link">Policy</a></li>
+              <li><a href="contact.html" class="footer-nav-link">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-sm-6 col-lg-4 footer-col-group">
+            <h3 class="footer-col-title">Studio Info</h3>
+            <div class="footer-info-list">
+              <span>207 Sycamore Valley Rd W, Danville, CA 94526<br>Danville Livery Shopping Center</span>
+              <span>Monday &ndash; Saturday: 10AM &ndash; 7PM<br>Sunday: CLOSED</span>
+              <a href="tel:+19258371471" class="footer-info-link">(925) 837-1471</a>
+              <a href="mailto:greigestudio1102@gmail.com" class="footer-info-link">greigestudio1102@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 GREIGE STUDIO. All Rights Reserved.</span>
+        <span>Danville, California</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>

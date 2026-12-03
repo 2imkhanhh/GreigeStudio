@@ -1,0 +1,236 @@
+/* ==========================================================================
+   GREIGE STUDIO — Contact Page Styles (contact.html only)
+   Clean Borderless Surface Layout + Minimal Inquiry Form + Map
+   ========================================================================== */
+
+.contact-main-section {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  background-color: var(--color-canvas);
+}
+
+.contact-info-panel {
+  height: 100%;
+  background-color: var(--color-surface);
+  padding: clamp(2rem, 3.8vw, 3rem);
+}
+
+.contact-brand-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: var(--ls-editorial);
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 1.75rem;
+}
+
+.contact-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.contact-detail-item {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 0.5rem 1.25rem;
+  align-items: baseline;
+}
+
+.contact-detail-label {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-greige-dark);
+}
+
+.contact-detail-value {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.65;
+}
+
+.contact-detail-muted {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.contact-directions-wrap {
+  margin-top: 2.25rem;
+}
+
+/* Minimalist Inquiry Form */
+.contact-form-panel {
+  height: 100%;
+  padding: clamp(1rem, 2.5vw, 2.5rem) clamp(0rem, 2vw, 2rem);
+}
+
+.contact-form-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-editorial);
+  color: var(--color-text);
+  margin-bottom: 0.65rem;
+}
+
+.contact-form-note {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-greige-dark);
+  margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 0.85rem 0.15rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(113, 99, 83, 0.32);
+  border-radius: 0;
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: rgba(59, 51, 43, 0.48);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-bottom-color: var(--color-greige-dark);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-field.has-error .form-input,
+.form-field.has-error .form-textarea {
+  border-bottom-color: var(--color-text);
+}
+
+.form-error-msg {
+  display: block;
+  min-height: 1.2rem;
+  margin-top: 0.45rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--color-greige-dark);
+  letter-spacing: 0.02em;
+}
+
+.form-status {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.35rem;
+  background-color: var(--color-surface);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.7;
+  display: none;
+}
+
+.form-status.is-visible {
+  display: block;
+}
+
+/* Full-Width Editorial Map Section */
+.contact-map-section {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  background-color: var(--color-surface);
+}
+
+.contact-map-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.contact-map-address {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.contact-map-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 46vh, 470px);
+  background-color: var(--color-greige-light);
+  overflow: hidden;
+}
+
+.contact-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ==========================================================================
+   Hover States (Pointer Devices Only)
+   ========================================================================== */
+
+@media (hover: hover) {
+  .contact-detail-value a:hover {
+    color: var(--color-greige-dark);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Non-Nested Standard Media Queries)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .contact-info-panel {
+    margin-bottom: var(--space-md);
+  }
+
+  .contact-form-panel {
+    padding: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-detail-item {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .contact-info-panel {
+    padding: 1.5rem 1.25rem;
+  }
+}

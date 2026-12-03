@@ -1,0 +1,297 @@
+/* ==========================================================================
+   GREIGE STUDIO — Services Page Styles (services.html only)
+   Clean Minimalist Spa Menu — Surface Contrast Instead of Boxed Borders
+   ========================================================================== */
+
+.services-filter-bar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 400;
+  background-color: rgba(250, 248, 245, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1.15rem 0;
+}
+
+.filter-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.filter-pill {
+  padding: 0.62rem 1.35rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+              color var(--duration-fast) var(--ease-editorial);
+}
+
+.filter-pill.is-active {
+  background-color: var(--color-greige-dark);
+  color: var(--color-canvas);
+}
+
+/* Menu Content Area */
+.services-menu-section {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-xl);
+  background-color: var(--color-canvas);
+}
+
+.services-menu-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.service-category {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-lg);
+}
+
+.service-category:first-child {
+  padding-top: 0;
+}
+
+.service-category:last-child {
+  padding-bottom: 0;
+}
+
+.service-category.is-hidden {
+  display: none;
+}
+
+.category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(113, 99, 83, 0.25);
+}
+
+.category-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.category-index {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-greige-dark);
+  letter-spacing: 0.08em;
+}
+
+.category-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-editorial);
+  color: var(--color-text);
+}
+
+.category-subtitle {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-greige-dark);
+}
+
+/* Subgroup Labels & Clean Tinted Add-On Surface */
+.menu-subgroup {
+  margin-bottom: 2.35rem;
+}
+
+.menu-subgroup:last-child {
+  margin-bottom: 0;
+}
+
+.menu-subgroup-box {
+  background-color: var(--color-surface);
+  padding: 1.65rem clamp(1.25rem, 3vw, 2.15rem);
+}
+
+.menu-subgroup-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-greige-dark);
+  margin-bottom: 1.25rem;
+}
+
+/* Individual Service Rows */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.menu-item {
+  padding: 0.95rem 0;
+}
+
+.menu-item:first-child {
+  padding-top: 0;
+}
+
+.menu-item-featured {
+  padding: 1.35rem 1.5rem;
+  margin: 0.5rem 0;
+  background-color: var(--color-surface);
+}
+
+.menu-item-compact {
+  padding: 0.6rem 0;
+}
+
+.menu-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-item-name {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: 0.01em;
+}
+
+.menu-item-name-signature {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 1.95vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.menu-item-leader {
+  flex: 1 1 auto;
+  min-width: 24px;
+  border-bottom: 1px dotted rgba(113, 99, 83, 0.32);
+  transform: translateY(-4px);
+}
+
+.menu-item-price {
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-greige-dark);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.menu-item-desc {
+  margin-top: 0.5rem;
+  max-width: 72ch;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+/* Booking Note Banner at Bottom of Services */
+.services-closing-note {
+  padding: var(--space-lg) 0 var(--space-xl);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.services-closing-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.75rem;
+}
+
+.services-closing-sub {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  margin-bottom: 1.85rem;
+}
+
+/* ==========================================================================
+   Hover States (Pointer Devices Only)
+   ========================================================================== */
+
+@media (hover: hover) {
+  .filter-pill:hover {
+    background-color: var(--color-greige-light);
+    color: var(--color-text);
+  }
+
+  .filter-pill.is-active:hover {
+    background-color: var(--color-greige-dark);
+    color: var(--color-canvas);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Non-Nested Standard Media Queries)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .services-filter-bar {
+    top: var(--header-height);
+  }
+}
+
+@media (max-width: 767px) {
+  .services-filter-bar {
+    top: var(--header-height-mobile);
+    padding: 0.9rem 0;
+  }
+
+  .filter-pills {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+    padding: 0.55rem 1.05rem;
+  }
+
+  .menu-item-leader {
+    display: none;
+  }
+
+  .menu-item-head {
+    gap: 0.75rem;
+  }
+
+  .menu-item-featured {
+    padding: 1.15rem 1rem;
+  }
+}
