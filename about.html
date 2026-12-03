@@ -1,30 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us - GREIGE STUDIO | Danville, CA</title>
-  <meta name="description"
-    content="Welcome to Greige Studio, a quiet escape in Danville inspired by modern minimalism, genuine personal attention, and effortless refinement.">
+  <title>About Us — GREIGE STUDIO | Danville, CA</title>
+  <meta name="description" content="Welcome to Greige Studio, a quiet escape in Danville inspired by modern minimalism, genuine personal attention, and effortless refinement.">
 
   <!-- Google Fonts: Cormorant Garamond & DM Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Bootstrap 5 Grid / Container CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
   <!-- Studio Stylesheets -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/about.css">
 </head>
-
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -46,8 +40,7 @@
         </ul>
       </nav>
 
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
-        aria-controls="mobile-drawer" aria-expanded="false">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false">
         <span class="menu-toggle-line"></span>
         <span class="menu-toggle-line"></span>
         <span class="menu-toggle-line"></span>
@@ -61,13 +54,11 @@
     <div>
       <div class="mobile-drawer-top">
         <img src="assets/logo2.svg" alt="GREIGE STUDIO" class="mobile-drawer-logo">
-        <button type="button" class="mobile-drawer-close" id="mobile-drawer-close"
-          aria-label="Close navigation menu">&times;</button>
+        <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close navigation menu">&times;</button>
       </div>
       <ul class="mobile-nav-list">
         <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">Home</a></li>
-        <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link is-active" aria-current="page">About
-            Us</a></li>
+        <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link is-active" aria-current="page">About Us</a></li>
         <li class="mobile-nav-item"><a href="services.html" class="mobile-nav-link">Services</a></li>
         <li class="mobile-nav-item"><a href="faq.html" class="mobile-nav-link">FAQ</a></li>
         <li class="mobile-nav-item"><a href="policy.html" class="mobile-nav-link">Policy</a></li>
@@ -82,38 +73,53 @@
   </aside>
 
   <main id="main-content">
-    <!-- Page Intro -->
+    <!-- Page Banner -->
     <section class="page-intro-header">
+      <div class="page-banner-media" aria-hidden="true">
+        <img
+          src="assets/images/banner-about.jpg"
+          alt=""
+          class="page-banner-image"
+        >
+        <div class="page-banner-overlay"></div>
+      </div>
       <div class="container reveal">
         <span class="eyebrow eyebrow-centered">Our Story</span>
         <h1 class="page-intro-title">About Us</h1>
-        <div class="section-divider section-divider-centered" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- Editorial Magazine Story Spread -->
-    <section class="about-story-section" aria-label="Greige Studio Philosophy">
+    <!-- Dedicated Separated Welcome Statement -->
+    <section class="about-welcome-section" aria-label="Welcome to Greige Studio">
+      <div class="container">
+        <div class="about-welcome-inner reveal">
+          <h2 class="about-welcome-statement">Welcome to Greige Studio, a quiet escape in Danville.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Story Spreads (Uninterrupted Narrative) -->
+    <section class="about-story-section" aria-label="Greige Studio Story">
       <div class="container">
         <!-- First Editorial Spread -->
         <div class="row about-spread">
-          <div class="col-lg-5">
+          <div class="col-lg-6">
             <figure class="about-figure about-figure-tall reveal">
               <img
-                src="https://images.pexels.com/photos/13068360/pexels-photo-13068360.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                alt="Calm modern minimalist nail salon interior with clean styling stations" class="editorial-photo">
+                src="https://images.pexels.com/photos/6794576/pexels-photo-6794576.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Warm minimalist beige candle arrangement reflecting quiet studio calm"
+                class="editorial-photo"
+                loading="lazy"
+              >
             </figure>
           </div>
-          <div class="col-lg-7">
+          <div class="col-lg-6">
             <div class="about-editorial-copy reveal reveal-delay-1">
-              <p class="about-lead-statement">Welcome to Greige Studio, a quiet escape in Danville.</p>
-              <div class="about-rule" aria-hidden="true"></div>
               <p class="about-paragraph">
-                Inspired by modern minimalism, we have thoughtfully created an intimate space that feels warm, calm, and
-                effortlessly refined.
+                Inspired by modern minimalism, we have thoughtfully created an intimate space that feels warm, calm, and effortlessly refined.
               </p>
               <p class="about-paragraph">
-                We believe luxury doesn't have to be extravagant. Sometimes, it's found in the simplest details and the
-                little things that make you feel special.
+                We believe luxury doesn't have to be extravagant. Sometimes, it's found in the simplest details and the little things that make you feel special.
               </p>
             </div>
           </div>
@@ -123,25 +129,56 @@
         <div class="row about-spread about-spread-secondary">
           <div class="col-lg-6 about-col-copy">
             <div class="about-editorial-copy-left reveal">
-              <div class="about-rule" aria-hidden="true"></div>
               <p class="about-paragraph">
-                At Greige Studio, we believe in quality over quantity, genuine personal attention, and creating an
-                experience where every detail matters.
+                At Greige Studio, we believe in quality over quantity, genuine personal attention, and creating an experience where every detail matters.
               </p>
               <p class="about-paragraph">
-                More than just a place for nail care, our studio is designed to be your personal retreat &mdash; a place
-                to slow down, unwind, and take a moment just for yourself.
+                More than just a place for nail care, our studio is designed to be your personal retreat &mdash; a place to slow down, unwind, and take a moment just for yourself.
               </p>
             </div>
           </div>
           <div class="col-lg-6 about-col-media">
             <figure class="about-figure about-figure-wide reveal reveal-delay-1">
               <img
-                src="https://images.pexels.com/photos/3997384/pexels-photo-3997384.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                alt="Refined neutral manicured hands reflecting quiet luxury nail care" class="editorial-photo"
-                loading="lazy">
+                src="https://images.pexels.com/photos/16041439/pexels-photo-16041439.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Gentle personal nail care and filing detail in a minimalist sanctuary"
+                class="editorial-photo"
+                loading="lazy"
+              >
             </figure>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How We Work: Three-Pillar Studio Values (Placed After Story Copy) -->
+    <section class="about-pillars-section" aria-labelledby="about-pillars-heading">
+      <div class="container">
+        <div class="about-pillars-header reveal">
+          <div>
+            <span class="eyebrow">How We Work</span>
+            <h2 class="section-heading" id="about-pillars-heading">The Greige Standard</h2>
+          </div>
+        </div>
+
+        <div class="about-pillars-grid">
+          <article class="pillar-card reveal">
+            <span class="pillar-number">01</span>
+            <h3 class="pillar-title">Care</h3>
+            <p class="pillar-desc">We listen first, then recommend &mdash; never upsell.</p>
+          </article>
+
+          <article class="pillar-card reveal reveal-delay-1">
+            <span class="pillar-number">02</span>
+            <h3 class="pillar-title">Craft</h3>
+            <p class="pillar-desc">Clean prep, even application, a finish that lasts.</p>
+          </article>
+
+          <article class="pillar-card reveal reveal-delay-2">
+            <span class="pillar-number">03</span>
+            <h3 class="pillar-title">Calm</h3>
+            <p class="pillar-desc">A bright, quiet studio and appointments that never feel rushed.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -161,7 +198,7 @@
     </section>
   </main>
 
-  <!-- Minimalist Cohesive Footer -->
+  <!-- Grounding Dark Greige Architectural Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
@@ -172,8 +209,7 @@
                 <img src="assets/logo1.svg" alt="GREIGE STUDIO" class="footer-logo">
               </a>
               <p class="footer-tagline">A Little Space. A Moment Just for You.</p>
-              <p class="footer-subnote">Modern minimalist nail care in Danville, California - acrylic-free, low-odor,
-                and thoughtfully unhurried.</p>
+              <p class="footer-subnote">Modern minimalist nail care in Danville, California — acrylic-free, low-odor, and thoughtfully unhurried.</p>
             </div>
           </div>
 
@@ -210,5 +246,4 @@
 
   <script src="js/main.js" defer></script>
 </body>
-
 </html>
