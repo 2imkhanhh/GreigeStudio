@@ -528,10 +528,9 @@ p {
 
 .footer-nav-link {
   font-size: var(--fs-sm);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-text-on-dark);
   display: inline-block;
-  opacity: 0.9;
 }
 
 .footer-info-list {
@@ -539,7 +538,8 @@ p {
   flex-direction: column;
   gap: 0.72rem;
   font-size: var(--fs-sm);
-  color: var(--color-text-on-dark-muted);
+  font-weight: 500;
+  color: var(--color-text-on-dark);
   line-height: 1.7;
 }
 
