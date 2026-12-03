@@ -45,18 +45,28 @@ function initMobileDrawer() {
   const drawerLinks = drawer.querySelectorAll('a');
   let isOpen = false;
 
+  const preventBackgroundTouchScroll = (event) => {
+    if (!isOpen) return;
+    if (!drawer.contains(event.target) || drawer.scrollHeight <= drawer.clientHeight) {
+      event.preventDefault();
+    }
+  };
+
   const setDrawerState = (open) => {
     isOpen = open;
     drawer.classList.toggle('is-open', open);
     backdrop.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('no-scroll', open);
     document.body.classList.toggle('no-scroll', open);
     toggleBtn.setAttribute('aria-expanded', String(open));
     drawer.setAttribute('aria-hidden', String(!open));
     backdrop.setAttribute('aria-hidden', String(!open));
 
-    if (open && closeBtn) {
-      closeBtn.focus();
-    } else if (!open) {
+    if (open) {
+      document.addEventListener('touchmove', preventBackgroundTouchScroll, { passive: false });
+      if (closeBtn) closeBtn.focus();
+    } else {
+      document.removeEventListener('touchmove', preventBackgroundTouchScroll);
       toggleBtn.focus();
     }
   };
@@ -172,6 +182,7 @@ function initGalleryLightbox() {
     renderSlide(index);
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('no-scroll');
     document.body.classList.add('no-scroll');
     if (closeBtn) closeBtn.focus();
   };
@@ -179,6 +190,7 @@ function initGalleryLightbox() {
   const closeLightbox = () => {
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('no-scroll');
     document.body.classList.remove('no-scroll');
     if (lastTrigger) lastTrigger.focus();
   };
