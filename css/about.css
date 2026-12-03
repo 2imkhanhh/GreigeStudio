@@ -120,7 +120,7 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--color-greige-dark);
-  margin-bottom: clamp(2.4rem, 4.4vw, 3.75rem);
+  margin-bottom: 1rem;
 }
 
 .pillar-title {
@@ -130,7 +130,7 @@
   line-height: 1.12;
   letter-spacing: 0.01em;
   color: var(--color-text);
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.85rem;
 }
 
 .pillar-desc {
@@ -238,7 +238,7 @@
   }
 
   .pillar-number {
-    margin-bottom: 1.75rem;
+    margin-bottom: 0.85rem;
   }
 
   .about-signature-actions {
