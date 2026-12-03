@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1497.08 174.28">
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="1497" height="174" viewBox="0 0 1497.08 174.28" shape-rendering="geometricPrecision">
   <defs>
     <style>
       .cls-1 {
-        fill: #756754;
-        stroke: #756754;
+        fill: #716353;
+        stroke: #716353;
         stroke-miterlimit: 10;
-        stroke-width: .94px;
+        stroke-linejoin: round;
+        stroke-width: 4.5px;
+        paint-order: stroke fill;
       }
     </style>
   </defs>
