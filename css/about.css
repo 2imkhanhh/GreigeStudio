@@ -1,12 +1,3 @@
-/* ==========================================================================
-   GREIGE STUDIO — About Us Page Styles (about.html only)
-   Separated Welcome, Flowing Story Spreads, How We Work Cards & Signature
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Dedicated Separated Welcome Statement
-   -------------------------------------------------------------------------- */
-
 .about-welcome-section {
   padding-top: var(--space-xl);
   padding-bottom: var(--space-md);
@@ -74,7 +65,7 @@
   color: var(--color-text-muted);
 }
 
-.about-paragraph + .about-paragraph {
+.about-paragraph+.about-paragraph {
   margin-top: 1.65rem;
 }
 
@@ -110,7 +101,7 @@
   flex-direction: column;
   justify-content: flex-start;
   transition: transform var(--duration-base) var(--ease-editorial),
-              box-shadow var(--duration-base) var(--ease-editorial);
+    box-shadow var(--duration-base) var(--ease-editorial);
 }
 
 .pillar-number {
@@ -184,10 +175,6 @@
   gap: 1rem;
 }
 
-/* ==========================================================================
-   Hover Transitions (Pointer Devices Only)
-   ========================================================================== */
-
 @media (hover: hover) {
   .pillar-card:hover {
     transform: translateY(-4px);
@@ -195,11 +182,8 @@
   }
 }
 
-/* ==========================================================================
-   Responsive Breakpoints (Non-Nested Standard Media Queries)
-   ========================================================================== */
-
 @media (max-width: 1024px) {
+
   .about-editorial-copy,
   .about-editorial-copy-left {
     padding-left: 0;
@@ -227,6 +211,7 @@
 }
 
 @media (max-width: 767px) {
+
   .about-figure-tall,
   .about-figure-wide {
     aspect-ratio: 4 / 3;

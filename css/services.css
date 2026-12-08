@@ -1,8 +1,3 @@
-/* ==========================================================================
-   GREIGE STUDIO — Services Page Styles (services.html only)
-   Clean Minimalist Spa Menu — Surface Contrast Instead of Boxed Borders
-   ========================================================================== */
-
 .services-filter-bar {
   position: sticky;
   top: var(--header-height);
@@ -31,7 +26,7 @@
   color: var(--color-text);
   background-color: var(--color-surface);
   transition: background-color var(--duration-fast) var(--ease-editorial),
-              color var(--duration-fast) var(--ease-editorial);
+    color var(--duration-fast) var(--ease-editorial);
 }
 
 .filter-pill.is-active {
@@ -233,10 +228,6 @@
   margin-bottom: 1.85rem;
 }
 
-/* ==========================================================================
-   Hover States (Pointer Devices Only)
-   ========================================================================== */
-
 @media (hover: hover) {
   .filter-pill:hover {
     background-color: var(--color-greige-light);
@@ -248,10 +239,6 @@
     color: var(--color-canvas);
   }
 }
-
-/* ==========================================================================
-   Responsive Breakpoints (Non-Nested Standard Media Queries)
-   ========================================================================== */
 
 @media (max-width: 1024px) {
   .services-filter-bar {

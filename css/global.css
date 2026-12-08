@@ -1,8 +1,3 @@
-/* ==========================================================================
-   GREIGE STUDIO — Global Styles
-   Clean Editorial Hierarchy Driven by Whitespace & Surface Contrast
-   ========================================================================== */
-
 *,
 *::before,
 *::after {
@@ -47,7 +42,7 @@ a {
   color: inherit;
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-editorial),
-              opacity var(--duration-fast) var(--ease-editorial);
+    opacity var(--duration-fast) var(--ease-editorial);
 }
 
 button {
@@ -177,12 +172,10 @@ p {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(59, 51, 43, 0.42) 0%,
-    rgba(59, 51, 43, 0.36) 50%,
-    rgba(59, 51, 43, 0.52) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(59, 51, 43, 0.42) 0%,
+      rgba(59, 51, 43, 0.36) 50%,
+      rgba(59, 51, 43, 0.52) 100%);
 }
 
 .page-intro-header .container {
@@ -242,9 +235,9 @@ p {
   color: var(--color-canvas);
   border-radius: var(--radius-none);
   transition: background-color var(--duration-fast) var(--ease-editorial),
-              color var(--duration-fast) var(--ease-editorial),
-              border-color var(--duration-fast) var(--ease-editorial),
-              transform var(--duration-fast) var(--ease-editorial);
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
 }
 
 .btn-editorial-outline {
@@ -282,7 +275,7 @@ p {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: background-color var(--duration-fast) var(--ease-editorial),
-              box-shadow var(--duration-fast) var(--ease-editorial);
+    box-shadow var(--duration-fast) var(--ease-editorial);
 }
 
 .site-header.is-scrolled {
@@ -371,7 +364,7 @@ p {
   height: 2px;
   background-color: var(--color-greige-dark);
   transition: transform var(--duration-fast) var(--ease-editorial),
-              opacity var(--duration-fast) var(--ease-editorial);
+    opacity var(--duration-fast) var(--ease-editorial);
 }
 
 .menu-toggle[aria-expanded='true'] .menu-toggle-line:nth-child(1) {
@@ -398,7 +391,7 @@ p {
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--duration-base) var(--ease-editorial),
-              visibility var(--duration-base) var(--ease-editorial);
+    visibility var(--duration-base) var(--ease-editorial);
 }
 
 .mobile-drawer-backdrop.is-open {
@@ -421,7 +414,7 @@ p {
   transform: translateX(100%);
   visibility: hidden;
   transition: transform var(--duration-base) var(--ease-editorial),
-              visibility var(--duration-base) var(--ease-editorial);
+    visibility var(--duration-base) var(--ease-editorial);
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -609,7 +602,7 @@ p {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity var(--duration-slow) var(--ease-editorial),
-              transform var(--duration-slow) var(--ease-editorial);
+    transform var(--duration-slow) var(--ease-editorial);
 }
 
 .js-ready .reveal.is-visible {

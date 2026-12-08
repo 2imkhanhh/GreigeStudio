@@ -1,8 +1,3 @@
-/* ==========================================================================
-   GREIGE STUDIO — FAQ Page Styles (faq.html only)
-   Ultra-Clean Interactive Accordion with Minimal Hairlines
-   ========================================================================== */
-
 .faq-section {
   padding-top: var(--space-lg);
   padding-bottom: var(--space-xl);
@@ -86,7 +81,7 @@
   background-color: var(--color-greige-dark);
   transform: translate(-50%, -50%);
   transition: transform var(--duration-fast) var(--ease-editorial),
-              opacity var(--duration-fast) var(--ease-editorial);
+    opacity var(--duration-fast) var(--ease-editorial);
 }
 
 .faq-icon::after {
@@ -144,19 +139,11 @@
   margin-top: 2rem;
 }
 
-/* ==========================================================================
-   Hover States (Pointer Devices Only)
-   ========================================================================== */
-
 @media (hover: hover) {
   .faq-trigger:hover .faq-question {
     color: var(--color-greige-dark);
   }
 }
-
-/* ==========================================================================
-   Responsive Breakpoints (Non-Nested Standard Media Queries)
-   ========================================================================== */
 
 @media (max-width: 767px) {
   .faq-trigger {

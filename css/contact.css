@@ -1,8 +1,3 @@
-/* ==========================================================================
-   GREIGE STUDIO — Contact Page Styles (contact.html only)
-   Clean Borderless Surface Layout + Minimal Inquiry Form + Map
-   ========================================================================== */
-
 .contact-main-section {
   padding-top: var(--space-lg);
   padding-bottom: var(--space-xl);
@@ -200,19 +195,11 @@
   display: block;
 }
 
-/* ==========================================================================
-   Hover States (Pointer Devices Only)
-   ========================================================================== */
-
 @media (hover: hover) {
   .contact-detail-value a:hover {
     color: var(--color-greige-dark);
   }
 }
-
-/* ==========================================================================
-   Responsive Breakpoints (Non-Nested Standard Media Queries)
-   ========================================================================== */
 
 @media (max-width: 1024px) {
   .contact-info-panel {

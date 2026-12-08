@@ -1,14 +1,7 @@
-/* ==========================================================================
-   GREIGE STUDIO — Design Tokens & Custom Properties
-   Strictly built around the 2 primary brand colors from logo1.svg & logo2.svg
-   ========================================================================== */
-
 :root {
-  /* Primary Brand Colors */
   --color-greige-dark: #716353;
   --color-greige-light: #D6D0C6;
 
-  /* Supporting Neutrals (High-Contrast Readability & Surface Hierarchy) */
   --color-canvas: #FAF8F5;
   --color-surface: #F2EFE9;
   --color-text: #3B332B;

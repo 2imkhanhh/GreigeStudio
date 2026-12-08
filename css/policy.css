@@ -1,8 +1,3 @@
-/* ==========================================================================
-   GREIGE STUDIO — Policy Page Styles (policy.html only)
-   Clean Centered Editorial Reading Column with Minimal Dividers
-   ========================================================================== */
-
 .policy-section {
   padding-top: var(--space-lg);
   padding-bottom: var(--space-xl);
@@ -67,7 +62,7 @@
   color: var(--color-text-muted);
 }
 
-.policy-text + .policy-text {
+.policy-text+.policy-text {
   margin-top: 0.95rem;
 }
 
@@ -89,19 +84,11 @@
   color: var(--color-text);
 }
 
-/* ==========================================================================
-   Hover States (Pointer Devices Only)
-   ========================================================================== */
-
 @media (hover: hover) {
   .policy-block:hover {
     background-color: var(--color-surface);
   }
 }
-
-/* ==========================================================================
-   Responsive Breakpoints (Non-Nested Standard Media Queries)
-   ========================================================================== */
 
 @media (max-width: 767px) {
   .policy-block {
