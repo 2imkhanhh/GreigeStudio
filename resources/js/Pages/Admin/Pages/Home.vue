@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import PageMetaBannerForm from '@/Components/Admin/PageMetaBannerForm.vue';
@@ -46,28 +46,12 @@ const savePage = () => {
         });
 };
 
-// Gallery CRUD
-const newGalleryForm = useForm({
-    title: '',
-    lightbox_caption: '',
-    alt_text: '',
-    image_path: '',
-    image_file: null,
-    grid_slot: 3,
-    sort_order: (props.galleryItems?.length || 0) + 1,
-    is_active: true,
-});
-
-const addGalleryItem = () => {
-    newGalleryForm.post('/admin/gallery', {
-        forceFormData: true,
-        preserveScroll: true,
-        onSuccess: () => newGalleryForm.reset('title', 'lightbox_caption', 'alt_text', 'image_path', 'image_file'),
-    });
-};
-
+// Gallery Modal (Create & Edit)
+const modalOpen = ref(false);
 const editingId = ref(null);
-const editGalleryForm = useForm({
+const modalPreviewUrl = ref('');
+
+const galleryForm = useForm({
     title: '',
     lightbox_caption: '',
     alt_text: '',
@@ -77,38 +61,91 @@ const editGalleryForm = useForm({
     sort_order: 1,
     is_active: true,
 });
-const editPreviewUrl = ref('');
 
-const startEdit = (item) => {
+const gridSlotOptions = [
+    { value: 1, label: 'Slot 1 — Ô dọc lớn (5 cột)' },
+    { value: 2, label: 'Slot 2 — Ô ngang lớn (7 cột)' },
+    { value: 3, label: 'Slot 3 — Ô chuẩn (4 cột)' },
+    { value: 4, label: 'Slot 4 — Ô chuẩn (4 cột)' },
+    { value: 5, label: 'Slot 5 — Ô chuẩn (4 cột)' },
+    { value: 6, label: 'Slot 6 — Ô rộng toàn hàng (12 cột)' },
+];
+
+const openCreateModal = () => {
+    editingId.value = null;
+    modalPreviewUrl.value = '';
+    galleryForm.reset();
+    galleryForm.clearErrors();
+    galleryForm.title = '';
+    galleryForm.lightbox_caption = '';
+    galleryForm.alt_text = '';
+    galleryForm.image_path = '';
+    galleryForm.image_file = null;
+    galleryForm.grid_slot = 3;
+    galleryForm.sort_order = (props.galleryItems?.length || 0) + 1;
+    galleryForm.is_active = true;
+    modalOpen.value = true;
+};
+
+const openEditModal = (item) => {
     editingId.value = item.id;
-    editGalleryForm.title = item.title;
-    editGalleryForm.lightbox_caption = item.lightbox_caption || '';
-    editGalleryForm.alt_text = item.alt_text || '';
-    editGalleryForm.image_path = item.image_path || '';
-    editGalleryForm.image_file = null;
-    editGalleryForm.grid_slot = item.grid_slot || 3;
-    editGalleryForm.sort_order = item.sort_order;
-    editGalleryForm.is_active = item.is_active;
-    editPreviewUrl.value = item.image_url || '';
+    modalPreviewUrl.value = item.image_url || '';
+    galleryForm.clearErrors();
+    galleryForm.title = item.title;
+    galleryForm.lightbox_caption = item.lightbox_caption || '';
+    galleryForm.alt_text = item.alt_text || '';
+    galleryForm.image_path = item.image_path || '';
+    galleryForm.image_file = null;
+    galleryForm.grid_slot = item.grid_slot || 3;
+    galleryForm.sort_order = item.sort_order;
+    galleryForm.is_active = Boolean(item.is_active);
+    modalOpen.value = true;
 };
 
-const saveEdit = (id) => {
-    editGalleryForm
-        .transform((data) => ({ ...data, _method: 'put' }))
-        .post(`/admin/gallery/${id}`, {
-            forceFormData: true,
-            preserveScroll: true,
-            onSuccess: () => {
-                editingId.value = null;
-                editGalleryForm.image_file = null;
-            },
-        });
+const closeModal = () => {
+    modalOpen.value = false;
+    editingId.value = null;
+    galleryForm.image_file = null;
 };
+
+const submitGalleryModal = () => {
+    if (editingId.value) {
+        galleryForm
+            .transform((data) => ({ ...data, _method: 'put' }))
+            .post(`/admin/gallery/${editingId.value}`, {
+                forceFormData: true,
+                preserveScroll: true,
+                onSuccess: () => closeModal(),
+            });
+    } else {
+        galleryForm
+            .transform((data) => data)
+            .post('/admin/gallery', {
+                forceFormData: true,
+                preserveScroll: true,
+                onSuccess: () => closeModal(),
+            });
+    }
+};
+
+const gallerySubmitLabel = computed(() => {
+    if (galleryForm.processing) return 'Đang lưu...';
+    return editingId.value ? 'Lưu thay đổi' : 'Thêm vào Gallery';
+});
 
 const deleteItem = (id) => {
     if (!confirm('Xóa ảnh này khỏi Gallery? Ảnh lưu trong storage cũng sẽ bị xóa.')) return;
     router.delete(`/admin/gallery/${id}`, { preserveScroll: true });
 };
+
+const onKeydown = (e) => {
+    if (e.key === 'Escape' && modalOpen.value) {
+        closeModal();
+    }
+};
+
+onMounted(() => document.addEventListener('keydown', onKeydown));
+onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
 </script>
 
 <template>
@@ -245,120 +282,169 @@ const deleteItem = (id) => {
                 </div>
             </form>
 
-            <!-- Gallery Items CRUD -->
+            <!-- Gallery Items Grid Management -->
             <div class="bg-white border border-greige-200 p-6 space-y-6">
-                <h2 class="text-lg font-medium text-greige-800 border-b border-greige-200 pb-3">
-                    Quản lý ảnh Gallery
-                </h2>
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-greige-200 pb-4">
+                    <div>
+                        <h2 class="text-lg font-medium text-greige-800">Ảnh Gallery</h2>
+                    </div>
+                    <button type="button" @click="openCreateModal"
+                        class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider rounded transition-colors shrink-0">
+                        <span>+ Thêm ảnh mới</span>
+                    </button>
+                </div>
 
-                <div class="space-y-4">
+                <div v-if="galleryItems.length === 0"
+                    class="py-12 text-center border border-dashed border-greige-300 bg-greige-50/50">
+                    <p class="text-sm text-greige-500">Chưa có ảnh nào trong Gallery.</p>
+                    <button type="button" @click="openCreateModal"
+                        class="mt-3 px-4 py-2 bg-greige-600 text-white text-xs font-medium uppercase tracking-wider rounded">
+                        + Thêm ảnh đầu tiên
+                    </button>
+                </div>
+
+                <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <div v-for="item in galleryItems" :key="item.id"
-                        class="border border-greige-200 p-4 bg-greige-50/40">
-                        <div v-if="editingId === item.id" class="space-y-4">
-                            <div class="grid sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-medium text-greige-700 mb-1">Caption thẻ
-                                        ảnh</label>
-                                    <input v-model="editGalleryForm.title" type="text"
-                                        class="w-full px-3 py-1.5 text-sm border border-greige-300 bg-white" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-medium text-greige-700 mb-1">Caption
-                                        Lightbox</label>
-                                    <input v-model="editGalleryForm.lightbox_caption" type="text"
-                                        class="w-full px-3 py-1.5 text-sm border border-greige-300 bg-white" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-medium text-greige-700 mb-1">Alt Text</label>
-                                    <input v-model="editGalleryForm.alt_text" type="text"
-                                        class="w-full px-3 py-1.5 text-sm border border-greige-300 bg-white" />
-                                </div>
-                                <div class="grid grid-cols-3 gap-2">
-                                    <div>
-                                        <label class="block text-xs font-medium text-greige-700 mb-1">Kiểu ô
-                                            (1-6)</label>
-                                        <input v-model.number="editGalleryForm.grid_slot" type="number" min="1" max="6"
-                                            class="w-full px-2 py-1.5 text-sm border border-greige-300 bg-white" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-medium text-greige-700 mb-1">Thứ tự</label>
-                                        <input v-model.number="editGalleryForm.sort_order" type="number" min="0"
-                                            class="w-full px-2 py-1.5 text-sm border border-greige-300 bg-white" />
-                                    </div>
-                                    <label class="flex items-center gap-1.5 text-xs pt-5">
-                                        <input v-model="editGalleryForm.is_active" type="checkbox" /> Hiển thị
-                                    </label>
-                                </div>
+                        class="group border border-greige-200 bg-white rounded-md overflow-hidden flex flex-col hover:border-greige-400 transition-colors">
+                        <div class="relative aspect-[4/3] bg-greige-100 overflow-hidden">
+                            <img :src="item.image_url" :alt="item.alt_text || item.title"
+                                class="w-full h-full object-cover" />
+                            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                                <span
+                                    class="px-2 py-0.5 text-[11px] font-medium bg-white/95 text-greige-800 rounded shadow-sm">
+                                    #{{ item.sort_order }} · Slot {{ item.grid_slot }}
+                                </span>
                             </div>
-
-                            <ImageUploadField label="Thay ảnh mới" v-model="editGalleryForm.image_path"
-                                :preview-url="editPreviewUrl" :file="editGalleryForm.image_file"
-                                @update:file="(f) => (editGalleryForm.image_file = f)"
-                                :error="editGalleryForm.errors.image_file" />
-
-                            <div class="flex gap-2 justify-end">
-                                <button type="button" @click="saveEdit(item.id)" :disabled="editGalleryForm.processing"
-                                    class="px-4 py-1.5 bg-greige-600 text-white text-xs font-medium rounded">
-                                    Lưu thay đổi
-                                </button>
-                                <button type="button" @click="editingId = null"
-                                    class="px-4 py-1.5 border border-greige-300 text-xs rounded bg-white">
-                                    Hủy
-                                </button>
+                            <div class="absolute top-2.5 right-2.5">
+                                <span :class="[
+                                    'px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider rounded shadow-sm backdrop-blur-sm',
+                                    item.is_active
+                                        ? 'bg-greige-600/95 text-greige-50'
+                                        : 'bg-greige-200/95 text-greige-700 border border-greige-300',
+                                ]">
+                                    {{ item.is_active ? 'Hiển thị' : 'Đang ẩn' }}
+                                </span>
                             </div>
                         </div>
 
-                        <div v-else class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                            <div class="flex items-center gap-4">
-                                <img :src="item.image_url" :alt="item.alt_text"
-                                    class="w-20 h-16 object-cover border border-greige-200 bg-white" />
-                                <div>
-                                    <h3 class="font-medium text-sm text-greige-800">
-                                        {{ item.title }}
-                                        <span v-if="!item.is_active"
-                                            class="ml-2 text-[10px] px-2 py-0.5 bg-red-50 text-red-700 rounded">Đang
-                                            ẩn</span>
-                                    </h3>
-                                    <p class="text-xs text-greige-500">Lightbox: {{ item.lightbox_caption }}</p>
-                                    <p class="text-[11px] text-greige-400">Slot #{{ item.grid_slot }} · Thứ tự {{
-                                        item.sort_order }}</p>
-                                </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <h3 class="font-medium text-sm text-greige-800 truncate">{{ item.title }}</h3>
+                                <p v-if="item.lightbox_caption" class="text-xs text-greige-500 mt-0.5 truncate">
+                                    Lightbox: {{ item.lightbox_caption }}
+                                </p>
+                                <p v-if="item.alt_text" class="text-[11px] text-greige-400 mt-1 line-clamp-1">
+                                    {{ item.alt_text }}
+                                </p>
                             </div>
-                            <div class="flex gap-2">
-                                <button type="button" @click="startEdit(item)"
-                                    class="px-3 py-1.5 text-xs border border-greige-300 bg-white hover:bg-greige-100">Sửa</button>
+
+                            <div class="flex items-center gap-2 pt-3 border-t border-greige-100">
+                                <button type="button" @click="openEditModal(item)"
+                                    class="flex-1 py-1.5 text-xs font-medium text-greige-700 border border-greige-300 rounded hover:bg-greige-50 transition-colors">
+                                    Chỉnh sửa
+                                </button>
                                 <button type="button" @click="deleteItem(item.id)"
-                                    class="px-3 py-1.5 text-xs border border-red-200 text-red-700 bg-white hover:bg-red-50">Xóa</button>
+                                    class="px-3 py-1.5 text-xs font-medium text-red-700 border border-red-200 rounded hover:bg-red-50 transition-colors">
+                                    Xóa
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <!-- Add New Gallery Item -->
-                <form @submit.prevent="addGalleryItem" class="border-t border-greige-200 pt-6 space-y-4">
-                    <h3 class="text-base font-medium text-greige-800">Thêm ảnh Gallery mới</h3>
-                    <div class="grid sm:grid-cols-2 gap-3">
-                        <input v-model="newGalleryForm.title" type="text" required
-                            placeholder="Caption ngắn (VD: Soft Gel Finish)"
-                            class="px-3 py-2 text-sm border border-greige-300" />
-                        <input v-model="newGalleryForm.lightbox_caption" type="text"
-                            placeholder="Caption trong Lightbox" class="px-3 py-2 text-sm border border-greige-300" />
-                        <input v-model="newGalleryForm.alt_text" type="text" placeholder="Alt text mô tả ảnh"
-                            class="px-3 py-2 text-sm border border-greige-300" />
-                        <div class="grid grid-cols-2 gap-2">
-                            <input v-model.number="newGalleryForm.grid_slot" type="number" min="1" max="6"
-                                placeholder="Kiểu ô (1-6)" class="px-3 py-2 text-sm border border-greige-300" />
-                            <input v-model.number="newGalleryForm.sort_order" type="number" min="0" placeholder="Thứ tự"
-                                class="px-3 py-2 text-sm border border-greige-300" />
+        <!-- Popup Modal: Add / Edit Gallery Image -->
+        <div v-if="modalOpen"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-greige-900/50 backdrop-blur-sm"
+            @click.self="closeModal">
+            <div
+                class="bg-white border border-greige-200 rounded-md shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+                <div class="px-6 py-4 border-b border-greige-200 flex items-center justify-between shrink-0">
+                    <h3 class="text-lg font-medium text-greige-800">
+                        {{ editingId ? 'Chỉnh sửa ảnh Gallery' : 'Thêm ảnh Gallery mới' }}
+                    </h3>
+                    <button type="button" @click="closeModal"
+                        class="text-greige-400 hover:text-greige-800 text-2xl leading-none" aria-label="Đóng">
+                        &times;
+                    </button>
+                </div>
+
+                <form @submit.prevent="submitGalleryModal" class="p-6 overflow-y-auto space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Caption ngắn trên thẻ ảnh *
+                            </label>
+                            <input v-model="galleryForm.title" type="text" required placeholder="VD: Refined Manicure"
+                                class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                            <p v-if="galleryForm.errors.title" class="text-xs text-red-600 mt-1">{{
+                                galleryForm.errors.title }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Caption khi phóng to (Lightbox)
+                            </label>
+                            <input v-model="galleryForm.lightbox_caption" type="text"
+                                placeholder="VD: Refined Natural Manicure"
+                                class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Alt text (Mô tả ảnh cho SEO)
+                            </label>
+                            <input v-model="galleryForm.alt_text" type="text" placeholder="Mô tả nội dung bức ảnh..."
+                                class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Kiểu khung hiển thị (Grid Slot)
+                            </label>
+                            <select v-model.number="galleryForm.grid_slot"
+                                class="w-full px-3 py-2 text-sm border border-greige-300 rounded bg-white focus:outline-none focus:border-greige-600">
+                                <option v-for="opt in gridSlotOptions" :key="opt.value" :value="opt.value">
+                                    {{ opt.label }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 items-end">
+                            <div>
+                                <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                    Thứ tự
+                                </label>
+                                <input v-model.number="galleryForm.sort_order" type="number" min="0"
+                                    class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                            </div>
+
+                            <label
+                                class="flex items-center gap-2 text-xs font-medium text-greige-700 pb-2.5 cursor-pointer">
+                                <input v-model="galleryForm.is_active" type="checkbox"
+                                    class="rounded border-greige-300 text-greige-600" />
+                                Hiển thị trên web
+                            </label>
                         </div>
                     </div>
-                    <ImageUploadField label="Chọn ảnh tải lên Storage" v-model="newGalleryForm.image_path"
-                        :file="newGalleryForm.image_file" @update:file="(f) => (newGalleryForm.image_file = f)"
-                        :error="newGalleryForm.errors.image_file" />
-                    <button type="submit" :disabled="newGalleryForm.processing"
-                        class="px-5 py-2 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider">
-                        {{ newGalleryForm.processing ? 'Đang tải lên...' : 'Thêm vào Gallery' }}
-                    </button>
+
+                    <ImageUploadField label="Ảnh Gallery" v-model="galleryForm.image_path" :preview-url="modalPreviewUrl" :file="galleryForm.image_file"
+                        @update:file="(f) => (galleryForm.image_file = f)"
+                        :error="galleryForm.errors.image_file || galleryForm.errors.image_path" />
+
+                    <div class="pt-4 border-t border-greige-200 flex items-center justify-end gap-2">
+                        <button type="button" @click="closeModal"
+                            class="px-4 py-2 text-xs font-medium border border-greige-300 rounded text-greige-700 hover:bg-greige-50">
+                            Hủy
+                        </button>
+                        <button type="submit" :disabled="galleryForm.processing"
+                            class="px-5 py-2 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider rounded disabled:opacity-50">
+                            {{ gallerySubmitLabel }}
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>
