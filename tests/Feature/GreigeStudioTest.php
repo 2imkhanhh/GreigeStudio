@@ -98,7 +98,6 @@ class GreigeStudioTest extends TestCase
         $this->get('/admin/settings')->assertOk();
         $this->get('/admin/pages/home')->assertOk();
         $this->get('/admin/messages')->assertOk();
-        $this->get('/admin/media')->assertOk();
 
         $tinyPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
 

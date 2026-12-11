@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\AboutSpread;
 use App\Models\GalleryItem;
-use App\Models\Media;
 use App\Models\Page;
 use App\Models\ServiceMenuImage;
 use App\Models\Setting;
@@ -30,21 +29,6 @@ class MediaService
     public function storeUploadedFile(UploadedFile $file, string $folder = 'media'): string
     {
         return $file->store($folder, 'public');
-    }
-
-    public function storeToLibrary(UploadedFile $file, ?string $title = null, ?string $altText = null, string $folder = 'media'): Media
-    {
-        $path = $file->store($folder, 'public');
-
-        return Media::create([
-            'title' => $title ?: pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME),
-            'file_name' => $file->getClientOriginalName(),
-            'file_path' => $path,
-            'mime_type' => $file->getClientMimeType(),
-            'size' => $file->getSize() ?: 0,
-            'alt_text' => $altText,
-            'folder' => $folder,
-        ]);
     }
 
     public function deleteIfLocalAndUnused(?string $path): void
@@ -85,10 +69,6 @@ class MediaService
         }
 
         if (ServiceMenuImage::where('image_path', $path)->exists()) {
-            return true;
-        }
-
-        if (Media::where('file_path', $path)->exists()) {
             return true;
         }
 

@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use App\Models\Faq;
 use App\Models\GalleryItem;
-use App\Models\Media;
 use App\Models\Policy;
 use App\Models\Service;
 use Inertia\Inertia;
@@ -24,7 +23,6 @@ class DashboardController extends Controller
                 'servicesCount' => Service::where('is_active', true)->count(),
                 'faqsCount' => Faq::where('is_active', true)->count(),
                 'policiesCount' => Policy::where('is_active', true)->count(),
-                'mediaCount' => Media::count(),
             ],
             'recentMessages' => ContactMessage::query()
                 ->latest()

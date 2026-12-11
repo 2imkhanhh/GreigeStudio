@@ -17,7 +17,7 @@ defineProps({
 
         <div class="space-y-8">
             <!-- Stats cards -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <Link href="/admin/messages" class="bg-white p-5 border border-greige-200 hover:border-greige-400 transition-colors">
                     <p class="text-xs uppercase tracking-wider text-greige-500">Tin nhắn chưa đọc</p>
                     <p class="text-2xl font-medium text-greige-800 mt-1">{{ stats.unreadMessages }}</p>
@@ -32,11 +32,6 @@ defineProps({
                     <p class="text-xs uppercase tracking-wider text-greige-500">Dịch vụ</p>
                     <p class="text-2xl font-medium text-greige-800 mt-1">{{ stats.servicesCount }}</p>
                     <p class="text-xs text-greige-400 mt-1">Bảng dịch vụ trang Services</p>
-                </Link>
-                <Link href="/admin/media" class="bg-white p-5 border border-greige-200 hover:border-greige-400 transition-colors">
-                    <p class="text-xs uppercase tracking-wider text-greige-500">Thư viện Media</p>
-                    <p class="text-2xl font-medium text-greige-800 mt-1">{{ stats.mediaCount }}</p>
-                    <p class="text-xs text-greige-400 mt-1">Kho ảnh dùng chung (Storage)</p>
                 </Link>
             </div>
 

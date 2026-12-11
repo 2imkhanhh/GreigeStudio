@@ -44,13 +44,12 @@ const navGroups = [
             { label: 'Dashboard', href: '/admin', match: (url) => url === '/admin' },
             { label: 'Cài đặt chung', href: '/admin/settings', match: (url) => url.startsWith('/admin/settings') },
             { label: 'Hộp thư Liên hệ', href: '/admin/messages', match: (url) => url.startsWith('/admin/messages'), badge: true },
-            { label: 'Thư viện Media', href: '/admin/media', match: (url) => url.startsWith('/admin/media') },
         ],
     },
     {
         title: 'Nội dung từng trang',
         items: [
-            { label: 'Home (Hero & Gallery)', href: '/admin/pages/home', match: (url) => url === '/admin/pages/home' },
+            { label: 'Home', href: '/admin/pages/home', match: (url) => url === '/admin/pages/home' },
             { label: 'About Us', href: '/admin/pages/about', match: (url) => url === '/admin/pages/about' },
             { label: 'Services & Menu', href: '/admin/pages/services', match: (url) => url === '/admin/pages/services' },
             { label: 'FAQ', href: '/admin/pages/faq', match: (url) => url === '/admin/pages/faq' },
