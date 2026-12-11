@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html,
+    body {
+        font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
+        font-weight: 400;
+        @apply bg-greige-50 text-greige-800 antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
+        font-weight: 500;
+    }
+}

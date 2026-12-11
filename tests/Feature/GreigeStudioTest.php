@@ -1,0 +1,216 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\ContactMessage;
+use App\Models\GalleryItem;
+use App\Models\Page;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class GreigeStudioTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake('public');
+        $this->seed();
+    }
+
+    public function test_all_public_pages_render_successfully(): void
+    {
+        $this->get('/')->assertOk()->assertSee('GREIGE STUDIO')->assertSee('The Studio');
+        $this->get('/about')->assertOk()->assertSee('Welcome to Greige Studio')->assertSee('The Greige Standard');
+        $this->get('/services')->assertOk()->assertSee('Curated Treatments')->assertSee('services/menu.jpg');
+        $this->get('/faq')->assertOk()->assertSee('Where is Greige Studio located');
+        $this->get('/policy')->assertOk()->assertSee('Booking & Confirmation');
+        $this->get('/contact')->assertOk()->assertSee('Send a Message');
+    }
+
+    public function test_legacy_html_urls_redirect_to_clean_routes(): void
+    {
+        $this->get('/index.html')->assertRedirect('/');
+        $this->get('/about.html')->assertRedirect('/about');
+        $this->get('/services.html')->assertRedirect('/services');
+        $this->get('/faq.html')->assertRedirect('/faq');
+        $this->get('/policy.html')->assertRedirect('/policy');
+        $this->get('/contact.html')->assertRedirect('/contact');
+    }
+
+    public function test_contact_form_saves_message_and_flashes_status(): void
+    {
+        $response = $this->post('/contact', [
+            'name' => 'Jane Doe',
+            'email' => 'jane@example.com',
+            'phone' => '(925) 555-1212',
+            'message' => 'I would like to book a soft gel manicure this Friday.',
+        ]);
+
+        $response->assertRedirect(route('contact') . '#contact-form');
+        $response->assertSessionHas('contact_status');
+
+        $this->assertDatabaseHas('contact_messages', [
+            'name' => 'Jane Doe',
+            'email' => 'jane@example.com',
+            'status' => 'unread',
+        ]);
+    }
+
+    public function test_services_page_supports_both_modes(): void
+    {
+        $admin = User::where('email', 'admin@greigestudio.com')->firstOrFail();
+
+        $this->actingAs($admin)->put('/admin/pages/services', [
+            'meta_title' => 'Services — GREIGE STUDIO',
+            'meta_description' => 'Menu and services',
+            'banner_eyebrow' => 'Curated Treatments',
+            'banner_title' => 'Services',
+            'sections' => [
+                'display_mode' => 'both',
+                'all_filter_label' => 'All Treatments',
+                'closing_text' => 'Ready?',
+                'closing_sub' => 'Call us',
+                'closing_cta_label' => 'Book',
+                'closing_cta_url' => '/contact',
+            ],
+        ])->assertRedirect();
+
+        $this->get('/services')
+            ->assertOk()
+            ->assertSee('services/menu.jpg')
+            ->assertSee('All Treatments')
+            ->assertSee('Greige Signature Manicure');
+    }
+
+    public function test_admin_requires_authentication_and_can_crud_gallery_images_in_storage(): void
+    {
+        $this->get('/admin')->assertRedirect('/admin/login');
+
+        $admin = User::where('email', 'admin@greigestudio.com')->firstOrFail();
+        $this->actingAs($admin);
+
+        $this->get('/admin')->assertOk();
+        $this->get('/admin/settings')->assertOk();
+        $this->get('/admin/pages/home')->assertOk();
+        $this->get('/admin/messages')->assertOk();
+        $this->get('/admin/media')->assertOk();
+
+        $tinyPng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+
+        // Create gallery item with uploaded image
+        $file1 = UploadedFile::fake()->createWithContent('nail-look-1.png', $tinyPng);
+        $this->post('/admin/gallery', [
+            'title' => 'Test Lookbook',
+            'lightbox_caption' => 'Test Lookbook Caption',
+            'alt_text' => 'Test Alt',
+            'image_file' => $file1,
+            'grid_slot' => 3,
+            'sort_order' => 7,
+            'is_active' => true,
+        ])->assertRedirect();
+
+        $item = GalleryItem::where('title', 'Test Lookbook')->firstOrFail();
+        $path1 = $item->image_path;
+        $this->assertStringStartsWith('gallery/', $path1);
+        Storage::disk('public')->assertExists($path1);
+
+        // Update gallery item with replacement image -> old image should be deleted
+        $file2 = UploadedFile::fake()->createWithContent('nail-look-2.png', $tinyPng);
+        $this->put("/admin/gallery/{$item->id}", [
+            'title' => 'Updated Lookbook',
+            'lightbox_caption' => 'Updated Caption',
+            'alt_text' => 'Updated Alt',
+            'image_file' => $file2,
+            'grid_slot' => 4,
+            'sort_order' => 7,
+            'is_active' => true,
+        ])->assertRedirect();
+
+        $item->refresh();
+        $path2 = $item->image_path;
+        $this->assertNotEquals($path1, $path2);
+        Storage::disk('public')->assertMissing($path1);
+        Storage::disk('public')->assertExists($path2);
+
+        // Delete gallery item -> image should be deleted from storage
+        $this->delete("/admin/gallery/{$item->id}")->assertRedirect();
+        $this->assertDatabaseMissing('gallery_items', ['id' => $item->id]);
+        Storage::disk('public')->assertMissing($path2);
+    }
+
+    public function test_admin_can_update_settings_and_invalidate_public_cache(): void
+    {
+        $admin = User::where('email', 'admin@greigestudio.com')->firstOrFail();
+
+        $this->get('/')->assertOk()->assertSee('A Little Space. A Moment Just for You.');
+
+        $this->actingAs($admin)->put('/admin/settings', [
+            'values' => [
+                'tagline' => 'Refined Minimalist Nail Care.',
+                'phone_display' => '(925) 555-8899',
+            ],
+        ])->assertRedirect();
+
+        $this->get('/')->assertOk()
+            ->assertSee('Refined Minimalist Nail Care.')
+            ->assertSee('tel:+19255558899');
+
+        // Also test updating message status
+        $msg = ContactMessage::create([
+            'name' => 'Guest',
+            'email' => 'guest@example.com',
+            'message' => 'Hello Greige Studio',
+            'status' => 'unread',
+        ]);
+
+        $this->actingAs($admin)->patch("/admin/messages/{$msg->id}", [
+            'status' => 'replied',
+            'admin_notes' => 'Called customer back.',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('contact_messages', [
+            'id' => $msg->id,
+            'status' => 'replied',
+            'admin_notes' => 'Called customer back.',
+        ]);
+
+        $this->actingAs($admin)->patch("/admin/messages/{$msg->id}", [
+            'status' => 'read',
+        ])->assertSessionHasErrors('status');
+    }
+
+    public function test_admin_messages_supports_ten_per_page_pagination_and_search(): void
+    {
+        $admin = User::where('email', 'admin@greigestudio.com')->firstOrFail();
+
+        for ($i = 1; $i <= 12; $i++) {
+            ContactMessage::create([
+                'name' => $i === 11 ? 'Special Guest Alice' : "Guest {$i}",
+                'email' => "guest{$i}@example.com",
+                'phone' => '92500000' . str_pad((string) $i, 2, '0', STR_PAD_LEFT),
+                'message' => $i === 11 ? 'Requesting Gel-X extension appointment' : "General inquiry number {$i}",
+                'status' => 'unread',
+            ]);
+        }
+
+        $page1 = $this->actingAs($admin)->get('/admin/messages');
+        $page1->assertOk();
+        $this->assertCount(10, $page1->viewData('page')['props']['messages']['data']);
+
+        $page2 = $this->actingAs($admin)->get('/admin/messages?page=2');
+        $page2->assertOk();
+        $this->assertCount(2, $page2->viewData('page')['props']['messages']['data']);
+
+        $searchRes = $this->actingAs($admin)->get('/admin/messages?search=Alice');
+        $searchRes->assertOk();
+        $searchData = $searchRes->viewData('page')['props']['messages']['data'];
+        $this->assertCount(1, $searchData);
+        $this->assertSame('Special Guest Alice', $searchData[0]['name']);
+    }
+}
+
