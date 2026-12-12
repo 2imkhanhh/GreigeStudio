@@ -89,8 +89,8 @@ const savePage = () => {
                 </div>
 
                 <div class="pt-4 border-t border-greige-200 flex justify-end">
-                    <button type="submit" :disabled="pageForm.processing" class="px-6 py-2.5 bg-greige-600 text-white text-xs font-medium uppercase tracking-wider">
-                        Lưu thông tin Trang Contact
+                    <button type="submit" :disabled="pageForm.processing" class="px-6 py-2.5 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider disabled:opacity-50">
+                        {{ pageForm.processing ? 'Đang lưu...' : 'Lưu' }}
                     </button>
                 </div>
             </div>

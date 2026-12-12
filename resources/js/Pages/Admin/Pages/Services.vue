@@ -4,6 +4,9 @@ import { router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import PageMetaBannerForm from '@/Components/Admin/PageMetaBannerForm.vue';
 import ImageUploadField from '@/Components/Admin/ImageUploadField.vue';
+import { useConfirm } from '@/composables/useConfirm';
+
+const { askConfirm } = useConfirm();
 
 const props = defineProps({
     page: Object,
@@ -112,8 +115,9 @@ const menuImageSubmitLabel = computed(() => {
     return editingImgId.value ? 'Lưu thay đổi' : 'Thêm ảnh Menu';
 });
 
-const deleteMenuImage = (id) => {
-    if (!confirm('Xóa ảnh menu này?')) return;
+const deleteMenuImage = async (id) => {
+    const confirmed = await askConfirm('Xóa ảnh menu này?');
+    if (!confirmed) return;
     router.delete(`/admin/services/menu-images/${id}`, { preserveScroll: true });
 };
 
@@ -173,8 +177,9 @@ const categorySubmitLabel = computed(() => {
     return editingCatId.value ? 'Lưu thay đổi' : 'Thêm danh mục';
 });
 
-const deleteCategory = (id) => {
-    if (!confirm('Xóa danh mục này và toàn bộ dịch vụ bên trong?')) return;
+const deleteCategory = async (id) => {
+    const confirmed = await askConfirm('Xóa danh mục này và toàn bộ dịch vụ bên trong?');
+    if (!confirmed) return;
     router.delete(`/admin/services/categories/${id}`, { preserveScroll: true });
 };
 
@@ -248,8 +253,9 @@ const serviceSubmitLabel = computed(() => {
     return editingServiceId.value ? 'Lưu thay đổi' : 'Thêm dịch vụ';
 });
 
-const deleteService = (id) => {
-    if (!confirm('Xóa dịch vụ này?')) return;
+const deleteService = async (id) => {
+    const confirmed = await askConfirm('Xóa dịch vụ này?');
+    if (!confirmed) return;
     router.delete(`/admin/services/items/${id}`, { preserveScroll: true });
 };
 
@@ -347,7 +353,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
                     <div class="pt-4 border-t border-greige-200 flex justify-end">
                         <button type="submit" :disabled="pageForm.processing"
                             class="px-6 py-2.5 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider disabled:opacity-50">
-                            {{ pageForm.processing ? 'Đang lưu...' : 'Lưu cấu hình Services' }}
+                            {{ pageForm.processing ? 'Đang lưu...' : 'Lưu' }}
                         </button>
                     </div>
                 </div>
@@ -376,7 +382,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
                 <div v-else class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                     <div v-for="img in menuImages" :key="img.id"
                         class="border border-greige-200 bg-white rounded-md overflow-hidden flex flex-col hover:border-greige-400 transition-colors">
-                        <div class="relative aspect-[3/4] bg-greige-50 overflow-hidden p-2">
+                        <div class="relative aspect-[4/5] bg-greige-50 overflow-hidden">
                             <img :src="img.image_url" :alt="img.alt_text || img.title"
                                 class="w-full h-full object-contain" />
                             <div class="absolute top-2.5 left-2.5">

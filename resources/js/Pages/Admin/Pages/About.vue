@@ -4,6 +4,9 @@ import { router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import PageMetaBannerForm from '@/Components/Admin/PageMetaBannerForm.vue';
 import ImageUploadField from '@/Components/Admin/ImageUploadField.vue';
+import { useConfirm } from '@/composables/useConfirm';
+
+const { askConfirm } = useConfirm();
 
 const props = defineProps({
     page: Object,
@@ -118,8 +121,9 @@ const spreadSubmitLabel = computed(() => {
     return editingSpreadId.value ? 'Lưu thay đổi' : 'Thêm khối câu chuyện';
 });
 
-const deleteSpread = (id) => {
-    if (!confirm('Xóa khối câu chuyện này?')) return;
+const deleteSpread = async (id) => {
+    const confirmed = await askConfirm('Xóa khối câu chuyện này?');
+    if (!confirmed) return;
     router.delete(`/admin/about/spreads/${id}`, { preserveScroll: true });
 };
 
@@ -183,8 +187,9 @@ const pillarSubmitLabel = computed(() => {
     return editingPillarId.value ? 'Lưu thay đổi' : 'Thêm giá trị';
 });
 
-const deletePillar = (id) => {
-    if (!confirm('Xóa giá trị cốt lõi này?')) return;
+const deletePillar = async (id) => {
+    const confirmed = await askConfirm('Xóa giá trị cốt lõi này?');
+    if (!confirmed) return;
     router.delete(`/admin/about/pillars/${id}`, { preserveScroll: true });
 };
 
@@ -284,7 +289,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
                     <div class="pt-4 border-t border-greige-200 flex justify-end">
                         <button type="submit" :disabled="pageForm.processing"
                             class="px-6 py-2.5 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider disabled:opacity-50">
-                            {{ pageForm.processing ? 'Đang lưu...' : 'Lưu thông tin Trang About Us' }}
+                            {{ pageForm.processing ? 'Đang lưu...' : 'Lưu' }}
                         </button>
                     </div>
                 </div>

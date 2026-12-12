@@ -1,12 +1,14 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
+import ConfirmModal from '@/Components/Admin/ConfirmModal.vue';
 
 const page = usePage();
 const mobileOpen = ref(false);
 const avatarMenuOpen = ref(false);
 const avatarMenuRef = ref(null);
 const showFlash = ref(false);
+let flashTimer = null;
 
 const user = computed(() => page.props.auth?.user);
 const unreadCount = computed(() => page.props.unreadCount || 0);
@@ -16,17 +18,23 @@ const flashSuccess = computed(() => page.props.flash?.success);
 const flashError = computed(() => page.props.flash?.error);
 
 watch(
-    () => [flashSuccess.value, flashError.value],
-    ([s, e]) => {
-        if (s || e) {
+    () => page.props.flash,
+    (flash) => {
+        if (flash?.success || flash?.error) {
             showFlash.value = true;
-            setTimeout(() => {
+            if (flashTimer) clearTimeout(flashTimer);
+            flashTimer = setTimeout(() => {
                 showFlash.value = false;
             }, 4000);
         }
     },
-    { immediate: true }
+    { immediate: true, deep: true }
 );
+
+const closeFlash = () => {
+    showFlash.value = false;
+    if (flashTimer) clearTimeout(flashTimer);
+};
 
 const handleClickOutside = (event) => {
     if (avatarMenuRef.value && !avatarMenuRef.value.contains(event.target)) {
@@ -159,22 +167,66 @@ const logout = () => {
                 </div>
             </header>
 
-            <!-- Flash Notification -->
-            <div v-if="showFlash && (flashSuccess || flashError)" class="px-4 sm:px-8 pt-4">
-                <div :class="[
-                    'px-4 py-3 rounded-md text-sm font-medium flex items-center justify-between border',
-                    flashError
-                        ? 'bg-red-50 text-red-800 border-red-200'
-                        : 'bg-emerald-50 text-emerald-800 border-emerald-200',
-                ]">
-                    <span>{{ flashError || flashSuccess }}</span>
-                    <button type="button" class="ml-4 text-lg leading-none" @click="showFlash = false">&times;</button>
-                </div>
-            </div>
-
             <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto">
                 <slot />
             </main>
         </div>
+
+        <!-- Bottom-Right Toast Notification -->
+        <Transition
+            enter-active-class="transition duration-200 ease-out"
+            enter-from-class="translate-y-3 opacity-0"
+            enter-to-class="translate-y-0 opacity-100"
+            leave-active-class="transition duration-150 ease-in"
+            leave-from-class="translate-y-0 opacity-100"
+            leave-to-class="translate-y-2 opacity-0"
+        >
+            <div
+                v-if="showFlash && (flashSuccess || flashError)"
+                class="fixed bottom-5 right-5 z-50 w-[calc(100%-2.5rem)] max-w-sm"
+                role="status"
+                aria-live="polite"
+            >
+                <div
+                    :class="[
+                        'bg-white border border-greige-200 border-l-4 rounded-md shadow-lg px-4 py-3.5 flex items-start gap-3',
+                        flashError ? 'border-l-red-600' : 'border-l-greige-600',
+                    ]"
+                >
+                    <svg
+                        v-if="!flashError"
+                        class="w-5 h-5 text-greige-600 shrink-0 mt-0.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <svg
+                        v-else
+                        class="w-5 h-5 text-red-600 shrink-0 mt-0.5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M12 3a9 9 0 100 18 9 9 0 000-18z" />
+                    </svg>
+                    <p class="text-sm text-greige-800 flex-1 leading-snug">
+                        {{ flashError || flashSuccess }}
+                    </p>
+                    <button
+                        type="button"
+                        @click="closeFlash"
+                        class="text-greige-400 hover:text-greige-800 text-lg leading-none shrink-0"
+                        aria-label="Đóng thông báo"
+                    >
+                        &times;
+                    </button>
+                </div>
+            </div>
+        </Transition>
+
+        <!-- Global Custom Confirm Popup Modal -->
+        <ConfirmModal />
     </div>
 </template>

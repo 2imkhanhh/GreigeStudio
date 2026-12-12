@@ -3,6 +3,9 @@ import { ref } from 'vue';
 import { router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import ImageUploadField from '@/Components/Admin/ImageUploadField.vue';
+import { useConfirm } from '@/composables/useConfirm';
+
+const { askConfirm } = useConfirm();
 
 const props = defineProps({
     settings: Object,
@@ -99,8 +102,9 @@ const saveEditNav = (id) => {
     });
 };
 
-const deleteNav = (id) => {
-    if (!confirm('Xóa mục menu này?')) return;
+const deleteNav = async (id) => {
+    const confirmed = await askConfirm('Xóa mục menu này?');
+    if (!confirmed) return;
     router.delete(`/admin/navigation/${id}`, { preserveScroll: true });
 };
 
@@ -284,7 +288,7 @@ const tabs = [
                 <div class="pt-2 flex justify-end">
                     <button type="submit" :disabled="settingsForm.processing"
                         class="px-6 py-2.5 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider disabled:opacity-50">
-                        {{ settingsForm.processing ? 'Đang lưu...' : 'Lưu cài đặt' }}
+                        {{ settingsForm.processing ? 'Đang lưu...' : 'Lưu' }}
                     </button>
                 </div>
             </form>

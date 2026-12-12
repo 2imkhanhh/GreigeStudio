@@ -21,17 +21,14 @@ defineProps({
                 <Link href="/admin/messages" class="bg-white p-5 border border-greige-200 hover:border-greige-400 transition-colors">
                     <p class="text-xs uppercase tracking-wider text-greige-500">Tin nhắn chưa đọc</p>
                     <p class="text-2xl font-medium text-greige-800 mt-1">{{ stats.unreadMessages }}</p>
-                    <p class="text-xs text-greige-400 mt-1">Form trang Contact · Tổng: {{ stats.totalMessages }}</p>
                 </Link>
                 <Link href="/admin/pages/home" class="bg-white p-5 border border-greige-200 hover:border-greige-400 transition-colors">
                     <p class="text-xs uppercase tracking-wider text-greige-500">Ảnh Gallery</p>
                     <p class="text-2xl font-medium text-greige-800 mt-1">{{ stats.galleryCount }}</p>
-                    <p class="text-xs text-greige-400 mt-1">Mục "The Studio" trang Home</p>
                 </Link>
                 <Link href="/admin/pages/services" class="bg-white p-5 border border-greige-200 hover:border-greige-400 transition-colors">
                     <p class="text-xs uppercase tracking-wider text-greige-500">Dịch vụ</p>
                     <p class="text-2xl font-medium text-greige-800 mt-1">{{ stats.servicesCount }}</p>
-                    <p class="text-xs text-greige-400 mt-1">Bảng dịch vụ trang Services</p>
                 </Link>
             </div>
 

@@ -3,6 +3,9 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import PageMetaBannerForm from '@/Components/Admin/PageMetaBannerForm.vue';
+import { useConfirm } from '@/composables/useConfirm';
+
+const { askConfirm } = useConfirm();
 
 const props = defineProps({
     page: Object,
@@ -91,8 +94,9 @@ const faqSubmitLabel = computed(() => {
     return editingId.value ? 'Lưu thay đổi' : 'Thêm câu hỏi';
 });
 
-const deleteFaq = (id) => {
-    if (!confirm('Xóa câu hỏi này?')) return;
+const deleteFaq = async (id) => {
+    const confirmed = await askConfirm('Xóa câu hỏi này?');
+    if (!confirmed) return;
     router.delete(`/admin/faqs/${id}`, { preserveScroll: true });
 };
 
@@ -146,7 +150,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
                     <div class="pt-4 border-t border-greige-200 flex justify-end">
                         <button type="submit" :disabled="pageForm.processing"
                             class="px-6 py-2.5 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider disabled:opacity-50">
-                            {{ pageForm.processing ? 'Đang lưu...' : 'Lưu thông tin Trang FAQ' }}
+                            {{ pageForm.processing ? 'Đang lưu...' : 'Lưu' }}
                         </button>
                     </div>
                 </div>

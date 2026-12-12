@@ -2,6 +2,9 @@
 import { ref, watch } from 'vue';
 import { router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
+import { useConfirm } from '@/composables/useConfirm';
+
+const { askConfirm } = useConfirm();
 
 const props = defineProps({
     messages: Object,
@@ -82,8 +85,9 @@ const updateMessage = () => {
     });
 };
 
-const deleteMessage = (id) => {
-    if (!confirm('Xóa tin nhắn này vĩnh viễn?')) return;
+const deleteMessage = async (id) => {
+    const confirmed = await askConfirm('Xóa tin nhắn này vĩnh viễn?');
+    if (!confirmed) return;
     router.delete(`/admin/messages/${id}`, {
         preserveScroll: true,
         onSuccess: () => {
@@ -248,8 +252,8 @@ const statusTabs = [
                                 <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Ghi chú nội bộ</label>
                                 <textarea v-model="noteForm.admin_notes" rows="3" placeholder="Ghi chú lịch hẹn hoặc phản hồi..." class="w-full px-3 py-2 text-sm border border-greige-300" />
                             </div>
-                            <button type="submit" :disabled="noteForm.processing" class="w-full py-2 bg-greige-600 text-white text-xs font-medium uppercase tracking-wider">
-                                Lưu cập nhật
+                            <button type="submit" :disabled="noteForm.processing" class="w-full py-2 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider disabled:opacity-50">
+                                {{ noteForm.processing ? 'Đang lưu...' : 'Lưu' }}
                             </button>
                         </form>
                     </div>

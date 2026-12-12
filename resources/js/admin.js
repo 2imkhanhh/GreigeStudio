@@ -2,7 +2,7 @@ import { createApp, h } from 'vue';
 import { createInertiaApp, Link, Head } from '@inertiajs/vue3';
 
 createInertiaApp({
-    title: (title) => (title ? `${title} — Greige Studio Admin` : 'Greige Studio Admin'),
+    title: (title) => title || 'Admin',
     resolve: (name) => {
         const pages = import.meta.glob('./Pages/**/*.vue', { eager: true });
         return pages[`./Pages/${name}.vue`];
@@ -13,6 +13,9 @@ createInertiaApp({
             .component('Link', Link)
             .component('Head', Head)
             .mount(el);
+    },
+    progress: {
+        color: '#716353',
     },
 });
 
