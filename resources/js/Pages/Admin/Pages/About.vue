@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { router, useForm } from '@inertiajs/vue3';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 import PageMetaBannerForm from '@/Components/Admin/PageMetaBannerForm.vue';
@@ -43,10 +43,12 @@ const savePage = () => {
         });
 };
 
-// Spreads CRUD
+// Spreads Modal (Create & Edit)
+const spreadModalOpen = ref(false);
 const editingSpreadId = ref(null);
-const editSpreadPreview = ref('');
-const editSpreadForm = useForm({
+const spreadPreviewUrl = ref('');
+
+const spreadForm = useForm({
     alt_text: '',
     image_position: 'left',
     paragraphs_text: '',
@@ -56,95 +58,148 @@ const editSpreadForm = useForm({
     is_active: true,
 });
 
-const startEditSpread = (s) => {
+const openCreateSpreadModal = () => {
+    editingSpreadId.value = null;
+    spreadPreviewUrl.value = '';
+    spreadForm.reset();
+    spreadForm.clearErrors();
+    spreadForm.alt_text = '';
+    spreadForm.image_position = 'left';
+    spreadForm.paragraphs_text = '';
+    spreadForm.image_path = '';
+    spreadForm.image_file = null;
+    spreadForm.sort_order = (props.spreads?.length || 0) + 1;
+    spreadForm.is_active = true;
+    spreadModalOpen.value = true;
+};
+
+const openEditSpreadModal = (s) => {
     editingSpreadId.value = s.id;
-    editSpreadForm.alt_text = s.alt_text || '';
-    editSpreadForm.image_position = s.image_position || 'left';
-    editSpreadForm.paragraphs_text = (s.paragraphs || []).join('\n\n');
-    editSpreadForm.image_path = s.image_path || '';
-    editSpreadForm.image_file = null;
-    editSpreadForm.sort_order = s.sort_order;
-    editSpreadForm.is_active = s.is_active;
-    editSpreadPreview.value = s.image_url || '';
+    spreadPreviewUrl.value = s.image_url || '';
+    spreadForm.clearErrors();
+    spreadForm.alt_text = s.alt_text || '';
+    spreadForm.image_position = s.image_position || 'left';
+    spreadForm.paragraphs_text = (s.paragraphs || []).join('\n\n');
+    spreadForm.image_path = s.image_path || '';
+    spreadForm.image_file = null;
+    spreadForm.sort_order = s.sort_order;
+    spreadForm.is_active = Boolean(s.is_active);
+    spreadModalOpen.value = true;
 };
 
-const saveSpread = (id) => {
-    editSpreadForm
-        .transform((data) => ({ ...data, _method: 'put' }))
-        .post(`/admin/about/spreads/${id}`, {
-            forceFormData: true,
-            preserveScroll: true,
-            onSuccess: () => {
-                editingSpreadId.value = null;
-                editSpreadForm.image_file = null;
-            },
-        });
+const closeSpreadModal = () => {
+    spreadModalOpen.value = false;
+    editingSpreadId.value = null;
+    spreadForm.image_file = null;
 };
 
-const newSpreadForm = useForm({
-    alt_text: '',
-    image_position: 'left',
-    paragraphs_text: '',
-    image_path: '',
-    image_file: null,
-    sort_order: (props.spreads?.length || 0) + 1,
-    is_active: true,
+const submitSpreadModal = () => {
+    if (editingSpreadId.value) {
+        spreadForm
+            .transform((data) => ({ ...data, _method: 'put' }))
+            .post(`/admin/about/spreads/${editingSpreadId.value}`, {
+                forceFormData: true,
+                preserveScroll: true,
+                onSuccess: () => closeSpreadModal(),
+            });
+    } else {
+        spreadForm
+            .transform((data) => data)
+            .post('/admin/about/spreads', {
+                forceFormData: true,
+                preserveScroll: true,
+                onSuccess: () => closeSpreadModal(),
+            });
+    }
+};
+
+const spreadSubmitLabel = computed(() => {
+    if (spreadForm.processing) return 'Đang lưu...';
+    return editingSpreadId.value ? 'Lưu thay đổi' : 'Thêm khối câu chuyện';
 });
-
-const addSpread = () => {
-    newSpreadForm.post('/admin/about/spreads', {
-        forceFormData: true,
-        preserveScroll: true,
-        onSuccess: () => newSpreadForm.reset('alt_text', 'paragraphs_text', 'image_path', 'image_file'),
-    });
-};
 
 const deleteSpread = (id) => {
     if (!confirm('Xóa khối câu chuyện này?')) return;
     router.delete(`/admin/about/spreads/${id}`, { preserveScroll: true });
 };
 
-// Pillars CRUD
+// Pillars Modal (Create & Edit)
+const pillarModalOpen = ref(false);
 const editingPillarId = ref(null);
-const editPillarForm = useForm({ number_label: '', title: '', description: '', sort_order: 1, is_active: true });
-const newPillarForm = useForm({
-    number_label: '04',
+
+const pillarForm = useForm({
+    number_label: '01',
     title: '',
     description: '',
-    sort_order: (props.pillars?.length || 0) + 1,
+    sort_order: 1,
     is_active: true,
 });
 
-const startEditPillar = (p) => {
+const openCreatePillarModal = () => {
+    editingPillarId.value = null;
+    pillarForm.reset();
+    pillarForm.clearErrors();
+    const nextNum = (props.pillars?.length || 0) + 1;
+    pillarForm.number_label = String(nextNum).padStart(2, '0');
+    pillarForm.title = '';
+    pillarForm.description = '';
+    pillarForm.sort_order = nextNum;
+    pillarForm.is_active = true;
+    pillarModalOpen.value = true;
+};
+
+const openEditPillarModal = (p) => {
     editingPillarId.value = p.id;
-    editPillarForm.number_label = p.number_label;
-    editPillarForm.title = p.title;
-    editPillarForm.description = p.description;
-    editPillarForm.sort_order = p.sort_order;
-    editPillarForm.is_active = p.is_active;
+    pillarForm.clearErrors();
+    pillarForm.number_label = p.number_label || '';
+    pillarForm.title = p.title || '';
+    pillarForm.description = p.description || '';
+    pillarForm.sort_order = p.sort_order;
+    pillarForm.is_active = Boolean(p.is_active);
+    pillarModalOpen.value = true;
 };
 
-const savePillar = (id) => {
-    editPillarForm.put(`/admin/about/pillars/${id}`, {
-        preserveScroll: true,
-        onSuccess: () => (editingPillarId.value = null),
-    });
+const closePillarModal = () => {
+    pillarModalOpen.value = false;
+    editingPillarId.value = null;
 };
 
-const addPillar = () => {
-    newPillarForm.post('/admin/about/pillars', {
-        preserveScroll: true,
-        onSuccess: () => newPillarForm.reset('title', 'description'),
-    });
+const submitPillarModal = () => {
+    if (editingPillarId.value) {
+        pillarForm.put(`/admin/about/pillars/${editingPillarId.value}`, {
+            preserveScroll: true,
+            onSuccess: () => closePillarModal(),
+        });
+    } else {
+        pillarForm.post('/admin/about/pillars', {
+            preserveScroll: true,
+            onSuccess: () => closePillarModal(),
+        });
+    }
 };
+
+const pillarSubmitLabel = computed(() => {
+    if (pillarForm.processing) return 'Đang lưu...';
+    return editingPillarId.value ? 'Lưu thay đổi' : 'Thêm giá trị';
+});
 
 const deletePillar = (id) => {
-    if (!confirm('Xóa Pillar này?')) return;
+    if (!confirm('Xóa giá trị cốt lõi này?')) return;
     router.delete(`/admin/about/pillars/${id}`, { preserveScroll: true });
 };
+
+const onKeydown = (e) => {
+    if (e.key !== 'Escape') return;
+    if (spreadModalOpen.value) closeSpreadModal();
+    if (pillarModalOpen.value) closePillarModal();
+};
+
+onMounted(() => document.addEventListener('keydown', onKeydown));
+onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
 </script>
 
 <template>
+
     <Head title="Chỉnh sửa Trang About Us" />
 
     <AdminLayout>
@@ -162,166 +217,365 @@ const deletePillar = (id) => {
                     </h2>
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Welcome Statement</label>
-                            <input v-model="pageForm.sections.welcome_statement" type="text" class="w-full px-3 py-2 text-sm border border-greige-300" />
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Welcome Statement
+                            </label>
+                            <input v-model="pageForm.sections.welcome_statement" type="text"
+                                class="w-full px-3 py-2 text-sm border border-greige-300" />
                         </div>
                         <div>
-                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Pillars Eyebrow</label>
-                            <input v-model="pageForm.sections.pillars_eyebrow" type="text" class="w-full px-3 py-2 text-sm border border-greige-300" />
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Pillars Eyebrow
+                            </label>
+                            <input v-model="pageForm.sections.pillars_eyebrow" type="text"
+                                class="w-full px-3 py-2 text-sm border border-greige-300" />
                         </div>
                         <div>
-                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Pillars Heading</label>
-                            <input v-model="pageForm.sections.pillars_heading" type="text" class="w-full px-3 py-2 text-sm border border-greige-300" />
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Pillars Heading
+                            </label>
+                            <input v-model="pageForm.sections.pillars_heading" type="text"
+                                class="w-full px-3 py-2 text-sm border border-greige-300" />
                         </div>
                         <div>
-                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Signature Tagline</label>
-                            <input v-model="pageForm.sections.signature_tagline" type="text" class="w-full px-3 py-2 text-sm border border-greige-300" />
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Signature Tagline
+                            </label>
+                            <input v-model="pageForm.sections.signature_tagline" type="text"
+                                class="w-full px-3 py-2 text-sm border border-greige-300" />
                         </div>
                         <div>
-                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Signature Brand</label>
-                            <input v-model="pageForm.sections.signature_brand" type="text" class="w-full px-3 py-2 text-sm border border-greige-300" />
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Signature Brand
+                            </label>
+                            <input v-model="pageForm.sections.signature_brand" type="text"
+                                class="w-full px-3 py-2 text-sm border border-greige-300" />
                         </div>
                         <div>
-                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Nút 1 (Label)</label>
-                            <input v-model="pageForm.sections.signature_primary_label" type="text" class="w-full px-3 py-2 text-sm border border-greige-300" />
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Nút 1 (Label)
+                            </label>
+                            <input v-model="pageForm.sections.signature_primary_label" type="text"
+                                class="w-full px-3 py-2 text-sm border border-greige-300" />
                         </div>
                         <div>
-                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Nút 1 (URL)</label>
-                            <input v-model="pageForm.sections.signature_primary_url" type="text" class="w-full px-3 py-2 text-sm border border-greige-300" />
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Nút 1 (URL)
+                            </label>
+                            <input v-model="pageForm.sections.signature_primary_url" type="text"
+                                class="w-full px-3 py-2 text-sm border border-greige-300" />
                         </div>
                         <div>
-                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Nút 2 (Label)</label>
-                            <input v-model="pageForm.sections.signature_secondary_label" type="text" class="w-full px-3 py-2 text-sm border border-greige-300" />
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Nút 2 (Label)
+                            </label>
+                            <input v-model="pageForm.sections.signature_secondary_label" type="text"
+                                class="w-full px-3 py-2 text-sm border border-greige-300" />
                         </div>
                         <div>
-                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">Nút 2 (URL)</label>
-                            <input v-model="pageForm.sections.signature_secondary_url" type="text" class="w-full px-3 py-2 text-sm border border-greige-300" />
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Nút 2 (URL)
+                            </label>
+                            <input v-model="pageForm.sections.signature_secondary_url" type="text"
+                                class="w-full px-3 py-2 text-sm border border-greige-300" />
                         </div>
                     </div>
 
                     <div class="pt-4 border-t border-greige-200 flex justify-end">
-                        <button type="submit" :disabled="pageForm.processing" class="px-6 py-2.5 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider">
-                            Lưu thông tin Trang About Us
+                        <button type="submit" :disabled="pageForm.processing"
+                            class="px-6 py-2.5 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider disabled:opacity-50">
+                            {{ pageForm.processing ? 'Đang lưu...' : 'Lưu thông tin Trang About Us' }}
                         </button>
                     </div>
                 </div>
             </form>
 
-            <!-- Editorial Spreads CRUD -->
-            <div class="bg-white border border-greige-200 p-6 space-y-5">
-                <h2 class="text-lg font-medium text-greige-800 border-b border-greige-200 pb-3">
-                    Các khối câu chuyện (Editorial Spreads)
-                </h2>
+            <!-- Editorial Spreads Grid Management -->
+            <div class="bg-white border border-greige-200 p-6 space-y-6">
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-greige-200 pb-4">
+                    <h2 class="text-lg font-medium text-greige-800">Các khối câu chuyện</h2>
+                    <button type="button" @click="openCreateSpreadModal"
+                        class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider rounded transition-colors shrink-0">
+                        <span>+ Thêm khối mới</span>
+                    </button>
+                </div>
 
-                <div v-for="s in spreads" :key="s.id" class="border border-greige-200 p-4 bg-greige-50/40">
-                    <div v-if="editingSpreadId === s.id" class="space-y-4">
-                        <div class="grid sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-xs font-medium mb-1">Vị trí ảnh</label>
-                                <select v-model="editSpreadForm.image_position" class="w-full px-3 py-2 text-sm border border-greige-300 bg-white">
-                                    <option value="left">Ảnh bên trái</option>
-                                    <option value="right">Ảnh bên phải</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium mb-1">Thứ tự</label>
-                                <input v-model.number="editSpreadForm.sort_order" type="number" class="w-full px-3 py-2 text-sm border border-greige-300 bg-white" />
-                            </div>
-                            <label class="flex items-center gap-2 text-xs pt-6"><input v-model="editSpreadForm.is_active" type="checkbox" /> Hiển thị</label>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium mb-1">Các đoạn văn (mỗi đoạn 1 dòng)</label>
-                            <textarea v-model="editSpreadForm.paragraphs_text" rows="4" class="w-full px-3 py-2 text-sm border border-greige-300 bg-white" />
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium mb-1">Alt Text</label>
-                            <input v-model="editSpreadForm.alt_text" type="text" class="w-full px-3 py-2 text-sm border border-greige-300 bg-white" />
-                        </div>
-                        <ImageUploadField
-                            label="Ảnh Spread"
-                            v-model="editSpreadForm.image_path"
-                            :preview-url="editSpreadPreview"
-                            :file="editSpreadForm.image_file"
-                            @update:file="(f) => (editSpreadForm.image_file = f)"
-                        />
-                        <div class="flex gap-2 justify-end">
-                            <button type="button" @click="saveSpread(s.id)" class="px-4 py-1.5 bg-greige-600 text-white text-xs rounded">Lưu</button>
-                            <button type="button" @click="editingSpreadId = null" class="px-4 py-1.5 border border-greige-300 text-xs rounded bg-white">Hủy</button>
-                        </div>
-                    </div>
+                <div v-if="spreads.length === 0"
+                    class="py-12 text-center border border-dashed border-greige-300 bg-greige-50/50">
+                    <p class="text-sm text-greige-500">Chưa có khối câu chuyện nào.</p>
+                    <button type="button" @click="openCreateSpreadModal"
+                        class="mt-3 px-4 py-2 bg-greige-600 text-white text-xs font-medium uppercase tracking-wider rounded">
+                        + Thêm khối đầu tiên
+                    </button>
+                </div>
 
-                    <div v-else class="flex flex-col sm:flex-row justify-between gap-4">
-                        <div class="flex gap-4">
-                            <img :src="s.image_url" :alt="s.alt_text" class="w-24 h-20 object-cover border border-greige-200 bg-white shrink-0" />
-                            <div class="space-y-1">
-                                <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 bg-greige-100 rounded">
-                                    Ảnh bên {{ s.image_position === 'right' ? 'phải' : 'trái' }} · #{{ s.sort_order }}
+                <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div v-for="s in spreads" :key="s.id"
+                        class="border border-greige-200 bg-white rounded-md overflow-hidden flex flex-col hover:border-greige-400 transition-colors">
+                        <div class="relative aspect-[16/10] bg-greige-100 overflow-hidden">
+                            <img :src="s.image_url" :alt="s.alt_text" class="w-full h-full object-cover" />
+                            <div class="absolute top-2.5 left-2.5">
+                                <span
+                                    class="px-2 py-0.5 text-[11px] font-medium bg-white/95 text-greige-800 rounded shadow-sm">
+                                    #{{ s.sort_order }} · Ảnh bên {{ s.image_position === 'right' ? 'phải' : 'trái' }}
                                 </span>
-                                <p v-for="(p, i) in s.paragraphs" :key="i" class="text-xs text-greige-700 line-clamp-2">{{ p }}</p>
+                            </div>
+                            <div class="absolute top-2.5 right-2.5">
+                                <span :class="[
+                                    'px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider rounded shadow-sm backdrop-blur-sm',
+                                    s.is_active
+                                        ? 'bg-greige-600/95 text-greige-50'
+                                        : 'bg-greige-200/95 text-greige-700 border border-greige-300',
+                                ]">
+                                    {{ s.is_active ? 'Hiển thị' : 'Đang ẩn' }}
+                                </span>
                             </div>
                         </div>
-                        <div class="flex gap-2 shrink-0 items-start">
-                            <button type="button" @click="startEditSpread(s)" class="px-3 py-1 text-xs border border-greige-300 bg-white">Sửa</button>
-                            <button type="button" @click="deleteSpread(s.id)" class="px-3 py-1 text-xs border border-red-200 text-red-700 bg-white">Xóa</button>
+
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                            <div class="space-y-1.5">
+                                <p v-for="(p, i) in s.paragraphs" :key="i" class="text-xs text-greige-700 line-clamp-2">
+                                    {{ p }}
+                                </p>
+                                <p v-if="s.alt_text" class="text-[11px] text-greige-400 pt-1 line-clamp-1">
+                                    {{ s.alt_text }}
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-2 pt-3 border-t border-greige-100">
+                                <button type="button" @click="openEditSpreadModal(s)"
+                                    class="flex-1 py-1.5 text-xs font-medium text-greige-700 border border-greige-300 rounded hover:bg-greige-50 transition-colors">
+                                    Chỉnh sửa
+                                </button>
+                                <button type="button" @click="deleteSpread(s.id)"
+                                    class="px-3 py-1.5 text-xs font-medium text-red-700 border border-red-200 rounded hover:bg-red-50 transition-colors">
+                                    Xóa
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                <form @submit.prevent="addSpread" class="border-t border-greige-200 pt-5 space-y-4">
-                    <h3 class="text-base font-medium text-greige-800">Thêm khối câu chuyện mới</h3>
-                    <div class="grid sm:grid-cols-2 gap-3">
-                        <select v-model="newSpreadForm.image_position" class="px-3 py-2 text-sm border border-greige-300">
-                            <option value="left">Ảnh bên trái</option>
-                            <option value="right">Ảnh bên phải</option>
-                        </select>
-                        <input v-model="newSpreadForm.alt_text" type="text" placeholder="Alt text mô tả ảnh" class="px-3 py-2 text-sm border border-greige-300" />
-                    </div>
-                    <textarea v-model="newSpreadForm.paragraphs_text" rows="3" required placeholder="Nhập nội dung đoạn văn (xuống dòng để tách đoạn)..." class="w-full px-3 py-2 text-sm border border-greige-300" />
-                    <ImageUploadField label="Ảnh Spread" v-model="newSpreadForm.image_path" :file="newSpreadForm.image_file" @update:file="(f) => (newSpreadForm.image_file = f)" />
-                    <button type="submit" class="px-5 py-2 bg-greige-600 text-white text-xs font-medium uppercase tracking-wider">Thêm khối</button>
-                </form>
             </div>
 
-            <!-- Pillars CRUD -->
-            <div class="bg-white border border-greige-200 p-6 space-y-5">
-                <h2 class="text-lg font-medium text-greige-800 border-b border-greige-200 pb-3">
-                    Giá trị cốt lõi (Pillars)
-                </h2>
+            <!-- Pillars Grid Management -->
+            <div class="bg-white border border-greige-200 p-6 space-y-6">
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-greige-200 pb-4">
+                    <h2 class="text-lg font-medium text-greige-800">Giá trị cốt lõi</h2>
+                    <button type="button" @click="openCreatePillarModal"
+                        class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider rounded transition-colors shrink-0">
+                        <span>+ Thêm giá trị mới</span>
+                    </button>
+                </div>
 
-                <div class="divide-y divide-greige-200">
-                    <div v-for="p in pillars" :key="p.id" class="py-3">
-                        <div v-if="editingPillarId === p.id" class="grid sm:grid-cols-6 gap-2 items-center">
-                            <input v-model="editPillarForm.number_label" type="text" class="px-2 py-1.5 text-sm border border-greige-300" />
-                            <input v-model="editPillarForm.title" type="text" class="px-2 py-1.5 text-sm border border-greige-300" />
-                            <input v-model="editPillarForm.description" type="text" class="sm:col-span-2 px-2 py-1.5 text-sm border border-greige-300" />
-                            <label class="flex items-center gap-1 text-xs"><input v-model="editPillarForm.is_active" type="checkbox" /> Bật</label>
-                            <div class="flex gap-2 justify-end">
-                                <button type="button" @click="savePillar(p.id)" class="px-3 py-1 bg-greige-600 text-white text-xs rounded">Lưu</button>
-                                <button type="button" @click="editingPillarId = null" class="px-3 py-1 border text-xs rounded">Hủy</button>
+                <div v-if="pillars.length === 0"
+                    class="py-10 text-center border border-dashed border-greige-300 bg-greige-50/50">
+                    <p class="text-sm text-greige-500">Chưa có giá trị cốt lõi nào.</p>
+                </div>
+
+                <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div v-for="p in pillars" :key="p.id"
+                        class="border border-greige-200 bg-white rounded-md p-5 flex flex-col justify-between space-y-4 hover:border-greige-400 transition-colors">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 text-xs font-medium bg-greige-100 text-greige-800 rounded">
+                                    {{ p.number_label }}
+                                </span>
+                                <span :class="[
+                                    'px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider rounded',
+                                    p.is_active
+                                        ? 'bg-greige-600/95 text-greige-50'
+                                        : 'bg-greige-200/95 text-greige-700 border border-greige-300',
+                                ]">
+                                    {{ p.is_active ? 'Hiển thị' : 'Đang ẩn' }}
+                                </span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-medium text-base text-greige-800">{{ p.title }}</h3>
+                                <p class="text-xs text-greige-600 mt-1 leading-relaxed">{{ p.description }}</p>
                             </div>
                         </div>
-                        <div v-else class="flex items-center justify-between gap-4">
-                            <div>
-                                <span class="text-base font-medium text-greige-600 mr-2">{{ p.number_label }}</span>
-                                <span class="font-medium text-sm">{{ p.title }}</span>
-                                <p class="text-xs text-greige-500 mt-0.5">{{ p.description }}</p>
-                            </div>
-                            <div class="flex gap-2">
-                                <button type="button" @click="startEditPillar(p)" class="px-3 py-1 text-xs border border-greige-300">Sửa</button>
-                                <button type="button" @click="deletePillar(p.id)" class="px-3 py-1 text-xs border border-red-200 text-red-700">Xóa</button>
-                            </div>
+
+                        <div class="flex items-center gap-2 pt-3 border-t border-greige-100">
+                            <button type="button" @click="openEditPillarModal(p)"
+                                class="flex-1 py-1.5 text-xs font-medium text-greige-700 border border-greige-300 rounded hover:bg-greige-50 transition-colors">
+                                Chỉnh sửa
+                            </button>
+                            <button type="button" @click="deletePillar(p.id)"
+                                class="px-3 py-1.5 text-xs font-medium text-red-700 border border-red-200 rounded hover:bg-red-50 transition-colors">
+                                Xóa
+                            </button>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <form @submit.prevent="addPillar" class="border-t border-greige-200 pt-4 grid sm:grid-cols-5 gap-3">
-                    <input v-model="newPillarForm.number_label" type="text" required placeholder="04" class="px-3 py-2 text-sm border border-greige-300" />
-                    <input v-model="newPillarForm.title" type="text" required placeholder="Tiêu đề" class="px-3 py-2 text-sm border border-greige-300" />
-                    <input v-model="newPillarForm.description" type="text" required placeholder="Mô tả ngắn" class="sm:col-span-2 px-3 py-2 text-sm border border-greige-300" />
-                    <button type="submit" class="px-4 py-2 bg-greige-600 text-white text-xs font-medium uppercase">Thêm Pillar</button>
+        <!-- Popup Modal: Add / Edit Editorial Spread -->
+        <div v-if="spreadModalOpen"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-greige-900/50 backdrop-blur-sm"
+            @click.self="closeSpreadModal">
+            <div
+                class="bg-white border border-greige-200 rounded-md shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+                <div class="px-6 py-4 border-b border-greige-200 flex items-center justify-between shrink-0">
+                    <h3 class="text-lg font-medium text-greige-800">
+                        {{ editingSpreadId ? 'Chỉnh sửa khối câu chuyện' : 'Thêm khối câu chuyện mới' }}
+                    </h3>
+                    <button type="button" @click="closeSpreadModal"
+                        class="text-greige-400 hover:text-greige-800 text-2xl leading-none" aria-label="Đóng">
+                        &times;
+                    </button>
+                </div>
+
+                <form @submit.prevent="submitSpreadModal" class="p-6 overflow-y-auto space-y-4">
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Vị trí ảnh
+                            </label>
+                            <select v-model="spreadForm.image_position"
+                                class="w-full px-3 py-2 text-sm border border-greige-300 rounded bg-white focus:outline-none focus:border-greige-600">
+                                <option value="left">Ảnh bên trái</option>
+                                <option value="right">Ảnh bên phải</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Thứ tự
+                            </label>
+                            <input v-model.number="spreadForm.sort_order" type="number" min="0"
+                                class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                        </div>
+
+                        <label
+                            class="flex items-center gap-2 text-xs font-medium text-greige-700 sm:pt-6 cursor-pointer">
+                            <input v-model="spreadForm.is_active" type="checkbox"
+                                class="rounded border-greige-300 text-greige-600" />
+                            Hiển thị trên web
+                        </label>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Các đoạn văn *
+                        </label>
+                        <textarea v-model="spreadForm.paragraphs_text" rows="4" required
+                            placeholder="Nhập nội dung đoạn văn (xuống dòng để tách đoạn)..."
+                            class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                        <p v-if="spreadForm.errors.paragraphs_text" class="text-xs text-red-600 mt-1">
+                            {{ spreadForm.errors.paragraphs_text }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Alt text (Mô tả ảnh cho SEO)
+                        </label>
+                        <input v-model="spreadForm.alt_text" type="text" placeholder="Mô tả nội dung bức ảnh..."
+                            class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                    </div>
+
+                    <ImageUploadField label="Ảnh câu chuyện" v-model="spreadForm.image_path"
+                        :preview-url="spreadPreviewUrl" :file="spreadForm.image_file"
+                        @update:file="(f) => (spreadForm.image_file = f)"
+                        :error="spreadForm.errors.image_file || spreadForm.errors.image_path" />
+
+                    <div class="pt-4 border-t border-greige-200 flex items-center justify-end gap-2">
+                        <button type="button" @click="closeSpreadModal"
+                            class="px-4 py-2 text-xs font-medium border border-greige-300 rounded text-greige-700 hover:bg-greige-50">
+                            Hủy
+                        </button>
+                        <button type="submit" :disabled="spreadForm.processing"
+                            class="px-5 py-2 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider rounded disabled:opacity-50">
+                            {{ spreadSubmitLabel }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Popup Modal: Add / Edit Pillar -->
+        <div v-if="pillarModalOpen"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-greige-900/50 backdrop-blur-sm"
+            @click.self="closePillarModal">
+            <div
+                class="bg-white border border-greige-200 rounded-md shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+                <div class="px-6 py-4 border-b border-greige-200 flex items-center justify-between shrink-0">
+                    <h3 class="text-lg font-medium text-greige-800">
+                        {{ editingPillarId ? 'Chỉnh sửa giá trị cốt lõi' : 'Thêm giá trị cốt lõi mới' }}
+                    </h3>
+                    <button type="button" @click="closePillarModal"
+                        class="text-greige-400 hover:text-greige-800 text-2xl leading-none" aria-label="Đóng">
+                        &times;
+                    </button>
+                </div>
+
+                <form @submit.prevent="submitPillarModal" class="p-6 overflow-y-auto space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Số hiển thị *
+                            </label>
+                            <input v-model="pillarForm.number_label" type="text" required placeholder="01"
+                                class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                            <p v-if="pillarForm.errors.number_label" class="text-xs text-red-600 mt-1">
+                                {{ pillarForm.errors.number_label }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                                Thứ tự sắp xếp
+                            </label>
+                            <input v-model.number="pillarForm.sort_order" type="number" min="0"
+                                class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Tiêu đề *
+                        </label>
+                        <input v-model="pillarForm.title" type="text" required placeholder="VD: Care"
+                            class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                        <p v-if="pillarForm.errors.title" class="text-xs text-red-600 mt-1">
+                            {{ pillarForm.errors.title }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Mô tả ngắn *
+                        </label>
+                        <textarea v-model="pillarForm.description" rows="3" required
+                            placeholder="Mô tả giá trị cốt lõi..."
+                            class="w-full px-3 py-2 text-sm border border-greige-300 rounded focus:outline-none focus:border-greige-600" />
+                        <p v-if="pillarForm.errors.description" class="text-xs text-red-600 mt-1">
+                            {{ pillarForm.errors.description }}
+                        </p>
+                    </div>
+
+                    <label class="flex items-center gap-2 text-xs font-medium text-greige-700 cursor-pointer">
+                        <input v-model="pillarForm.is_active" type="checkbox"
+                            class="rounded border-greige-300 text-greige-600" />
+                        Hiển thị trên web
+                    </label>
+
+                    <div class="pt-4 border-t border-greige-200 flex items-center justify-end gap-2">
+                        <button type="button" @click="closePillarModal"
+                            class="px-4 py-2 text-xs font-medium border border-greige-300 rounded text-greige-700 hover:bg-greige-50">
+                            Hủy
+                        </button>
+                        <button type="submit" :disabled="pillarForm.processing"
+                            class="px-5 py-2 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider rounded disabled:opacity-50">
+                            {{ pillarSubmitLabel }}
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>
     </AdminLayout>
 </template>
-
