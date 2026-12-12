@@ -51,7 +51,7 @@ const navGroups = [
         items: [
             { label: 'Home', href: '/admin/pages/home', match: (url) => url === '/admin/pages/home' },
             { label: 'About Us', href: '/admin/pages/about', match: (url) => url === '/admin/pages/about' },
-            { label: 'Services & Menu', href: '/admin/pages/services', match: (url) => url === '/admin/pages/services' },
+            { label: 'Services', href: '/admin/pages/services', match: (url) => url === '/admin/pages/services' },
             { label: 'FAQ', href: '/admin/pages/faq', match: (url) => url === '/admin/pages/faq' },
             { label: 'Policy', href: '/admin/pages/policy', match: (url) => url === '/admin/pages/policy' },
             { label: 'Contact', href: '/admin/pages/contact', match: (url) => url === '/admin/pages/contact' },
