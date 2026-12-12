@@ -283,7 +283,7 @@ class DatabaseSeeder extends Seeder
                 'alt_text' => 'Close-up of clean gel nail craftsmanship and delicate hand styling',
                 'image_path' => 'https://images.pexels.com/photos/6830805/pexels-photo-6830805.jpeg?auto=compress&cs=tinysrgb&w=900',
                 'lightbox_image_path' => 'https://images.pexels.com/photos/6830805/pexels-photo-6830805.jpeg?auto=compress&cs=tinysrgb&w=1600',
-                'grid_slot' => 4,
+                'grid_slot' => 3,
                 'sort_order' => 4,
             ],
             [
@@ -292,7 +292,7 @@ class DatabaseSeeder extends Seeder
                 'alt_text' => 'Relaxing luxury spa pedicure session in a serene studio',
                 'image_path' => 'https://images.pexels.com/photos/17056222/pexels-photo-17056222.jpeg?auto=compress&cs=tinysrgb&w=900',
                 'lightbox_image_path' => 'https://images.pexels.com/photos/17056222/pexels-photo-17056222.jpeg?auto=compress&cs=tinysrgb&w=1600',
-                'grid_slot' => 5,
+                'grid_slot' => 3,
                 'sort_order' => 5,
             ],
             [

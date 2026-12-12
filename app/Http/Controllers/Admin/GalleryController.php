@@ -29,13 +29,16 @@ class GalleryController extends Controller
             $imagePath = $mediaService->storeUploadedFile($request->file('image_file'), 'gallery');
         }
 
+        $slot = (int) $validated['grid_slot'];
+        $gridSlot = in_array($slot, [4, 5], true) ? 3 : $slot;
+
         GalleryItem::create([
             'title' => $validated['title'],
             'lightbox_caption' => $validated['lightbox_caption'] ?? $validated['title'],
             'alt_text' => $validated['alt_text'] ?? $validated['title'],
             'image_path' => $imagePath,
             'lightbox_image_path' => $imagePath,
-            'grid_slot' => $validated['grid_slot'],
+            'grid_slot' => $gridSlot,
             'sort_order' => $validated['sort_order'] ?? (GalleryItem::max('sort_order') + 1),
             'is_active' => $validated['is_active'] ?? true,
         ]);
@@ -70,13 +73,16 @@ class GalleryController extends Controller
             $lightboxPath = $validated['image_path'];
         }
 
+        $slot = (int) $validated['grid_slot'];
+        $gridSlot = in_array($slot, [4, 5], true) ? 3 : $slot;
+
         $item->update([
             'title' => $validated['title'],
             'lightbox_caption' => $validated['lightbox_caption'] ?? $validated['title'],
             'alt_text' => $validated['alt_text'] ?? $validated['title'],
             'image_path' => $imagePath,
             'lightbox_image_path' => $lightboxPath,
-            'grid_slot' => $validated['grid_slot'],
+            'grid_slot' => $gridSlot,
             'sort_order' => $validated['sort_order'] ?? $item->sort_order,
             'is_active' => $validated['is_active'] ?? true,
         ]);

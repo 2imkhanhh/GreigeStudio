@@ -63,13 +63,25 @@ const galleryForm = useForm({
 });
 
 const gridSlotOptions = [
-    { value: 1, label: 'Slot 1 — Ô dọc lớn (5 cột)' },
-    { value: 2, label: 'Slot 2 — Ô ngang lớn (7 cột)' },
-    { value: 3, label: 'Slot 3 — Ô chuẩn (4 cột)' },
-    { value: 4, label: 'Slot 4 — Ô chuẩn (4 cột)' },
-    { value: 5, label: 'Slot 5 — Ô chuẩn (4 cột)' },
-    { value: 6, label: 'Slot 6 — Ô rộng toàn hàng (12 cột)' },
+    { value: 1, label: 'Ô dọc lớn (5 cột)' },
+    { value: 2, label: 'Ô ngang lớn (7 cột)' },
+    { value: 3, label: 'Ô dọc 1/3 hàng (4 cột)' },
+    { value: 6, label: 'Ô rộng toàn hàng (12 cột)' },
 ];
+
+const normalizeGridSlot = (slot) => {
+    const num = Number(slot);
+    if (num === 4 || num === 5) return 3;
+    return [1, 2, 3, 6].includes(num) ? num : 3;
+};
+
+const slotBadgeLabel = (slot) => {
+    const normalized = normalizeGridSlot(slot);
+    if (normalized === 1) return 'Ô dọc lớn';
+    if (normalized === 2) return 'Ô ngang lớn';
+    if (normalized === 6) return 'Toàn hàng';
+    return 'Ô dọc 1/3 hàng';
+};
 
 const openCreateModal = () => {
     editingId.value = null;
@@ -96,7 +108,7 @@ const openEditModal = (item) => {
     galleryForm.alt_text = item.alt_text || '';
     galleryForm.image_path = item.image_path || '';
     galleryForm.image_file = null;
-    galleryForm.grid_slot = item.grid_slot || 3;
+    galleryForm.grid_slot = normalizeGridSlot(item.grid_slot);
     galleryForm.sort_order = item.sort_order;
     galleryForm.is_active = Boolean(item.is_active);
     modalOpen.value = true;
@@ -313,7 +325,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
                             <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
                                 <span
                                     class="px-2 py-0.5 text-[11px] font-medium bg-white/95 text-greige-800 rounded shadow-sm">
-                                    #{{ item.sort_order }} · Slot {{ item.grid_slot }}
+                                    #{{ item.sort_order }} · {{ slotBadgeLabel(item.grid_slot) }}
                                 </span>
                             </div>
                             <div class="absolute top-2.5 right-2.5">
