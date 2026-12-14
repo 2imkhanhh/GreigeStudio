@@ -211,5 +211,51 @@ class GreigeStudioTest extends TestCase
         $this->assertCount(1, $searchData);
         $this->assertSame('Special Guest Alice', $searchData[0]['name']);
     }
+
+    public function test_admin_automatically_logs_out_after_30_minutes_of_inactivity(): void
+    {
+        $this->post('/admin/login', [
+            'email' => 'admin@greigestudio.com',
+            'password' => 'password',
+        ])->assertRedirect('/admin');
+
+        $this->get('/admin')->assertOk();
+
+        // Within 29 minutes: still authenticated
+        $this->travel(29)->minutes();
+        $this->get('/admin')->assertOk();
+
+        // After 30 minutes without activity: logged out and redirected to login
+        $this->travel(31)->minutes();
+        $this->get('/admin')->assertRedirect('/admin/login');
+        $this->assertGuest();
+    }
+
+    public function test_admin_can_change_password(): void
+    {
+        $admin = User::where('email', 'admin@greigestudio.com')->firstOrFail();
+
+        $this->actingAs($admin)->get('/admin/password')->assertOk();
+
+        // Wrong current password fails
+        $this->actingAs($admin)->put('/admin/password', [
+            'current_password' => 'wrong-pass',
+            'password' => 'newpassword123',
+            'password_confirmation' => 'newpassword123',
+        ])->assertSessionHasErrors('current_password');
+
+        // Valid change succeeds
+        $this->actingAs($admin)->put('/admin/password', [
+            'current_password' => 'password',
+            'password' => 'newpassword123',
+            'password_confirmation' => 'newpassword123',
+        ])->assertRedirect()->assertSessionHas('success');
+
+        $this->post('/admin/logout');
+        $this->post('/admin/login', [
+            'email' => 'admin@greigestudio.com',
+            'password' => 'newpassword123',
+        ])->assertRedirect('/admin');
+    }
 }
 

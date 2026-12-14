@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
+use App\Http\Middleware\AdminIdleTimeout;
 use Illuminate\Support\Facades\Route;
 
 // Public Website Routes (Blade SSR)
@@ -40,8 +41,10 @@ Route::middleware('guest')->group(function () {
 });
 
 // Admin Panel Routes (Inertia.js + Vue 3, Zero API)
-Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', AdminIdleTimeout::class])->prefix('admin')->name('admin.')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/password', [AuthController::class, 'editPassword'])->name('password.edit');
+    Route::put('/password', [AuthController::class, 'updatePassword'])->name('password.update');
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Settings & Navigation

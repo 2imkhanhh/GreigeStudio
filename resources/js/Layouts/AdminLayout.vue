@@ -36,14 +36,65 @@ const closeFlash = () => {
     if (flashTimer) clearTimeout(flashTimer);
 };
 
+const IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
+const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'];
+let idleTimer = null;
+let lastActivityAt = Date.now();
+let lastThrottleAt = 0;
+
+const triggerIdleLogout = () => {
+    router.post(
+        '/admin/logout',
+        { timeout: 1 },
+        {
+            onError: () => {
+                window.location.href = '/admin/login';
+            },
+        }
+    );
+};
+
+const resetIdleTimer = () => {
+    const now = Date.now();
+    if (now - lastThrottleAt < 5000) return;
+    lastThrottleAt = now;
+    lastActivityAt = now;
+
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(triggerIdleLogout, IDLE_TIMEOUT_MS);
+};
+
+const handleVisibilityChange = () => {
+    if (document.visibilityState === 'visible') {
+        if (Date.now() - lastActivityAt >= IDLE_TIMEOUT_MS) {
+            triggerIdleLogout();
+        } else {
+            lastThrottleAt = 0;
+            resetIdleTimer();
+        }
+    }
+};
+
 const handleClickOutside = (event) => {
     if (avatarMenuRef.value && !avatarMenuRef.value.contains(event.target)) {
         avatarMenuOpen.value = false;
     }
 };
 
-onMounted(() => document.addEventListener('click', handleClickOutside));
-onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside));
+onMounted(() => {
+    document.addEventListener('click', handleClickOutside);
+    ACTIVITY_EVENTS.forEach((evt) => window.addEventListener(evt, resetIdleTimer, { passive: true }));
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    idleTimer = setTimeout(triggerIdleLogout, IDLE_TIMEOUT_MS);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener('click', handleClickOutside);
+    ACTIVITY_EVENTS.forEach((evt) => window.removeEventListener(evt, resetIdleTimer));
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    if (idleTimer) clearTimeout(idleTimer);
+    if (flashTimer) clearTimeout(flashTimer);
+});
 
 const navGroups = [
     {
@@ -154,9 +205,9 @@ const logout = () => {
                             <div class="px-4 py-2.5 border-b border-greige-100">
                                 <p class="text-sm font-medium text-greige-800 truncate">{{ user?.name }}</p>
                             </div>
-                            <Link href="/admin/settings" @click="avatarMenuOpen = false"
+                            <Link href="/admin/password" @click="avatarMenuOpen = false"
                                 class="block px-4 py-2 text-sm text-greige-700 hover:bg-greige-50">
-                            Cài đặt chung
+                            Đổi mật khẩu
                             </Link>
                             <button type="button" @click="logout"
                                 class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
