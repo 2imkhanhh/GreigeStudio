@@ -123,6 +123,12 @@ class AdminPageController extends Controller
         $sections = array_merge($page->sections ?? [], $validated['sections'] ?? []);
         unset($sections['hero_bg_image_url']);
 
+        foreach ($sections as $key => $val) {
+            if (is_string($val) && str_ends_with($key, '_url')) {
+                $sections[$key] = preg_replace('#^/+(https?://)#i', '$1', trim($val));
+            }
+        }
+
         $oldHero = $page->sections['hero_bg_image'] ?? null;
         if ($slug === 'home' && $request->hasFile('hero_bg_image_file')) {
             $sections['hero_bg_image'] = $mediaService->storeUploadedFile(

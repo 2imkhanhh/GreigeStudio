@@ -27,11 +27,19 @@
         <p class="hero-tagline">{{ $sec['hero_tagline'] ?? ($settings['tagline'] ?? '') }}</p>
         <div class="hero-actions">
           @if (!empty($sec['hero_primary_cta_label']))
-            <a href="{{ $sec['hero_primary_cta_url'] ?? route('services') }}"
+            @php
+              $cta1Url = preg_replace('#^/+(https?://)#i', '$1', trim($sec['hero_primary_cta_url'] ?? route('services')));
+            @endphp
+            <a href="{{ $cta1Url }}"
+              @if (str_starts_with($cta1Url, 'http')) target="_blank" rel="noopener noreferrer" @endif
               class="btn-editorial btn-editorial-light">{{ $sec['hero_primary_cta_label'] }}</a>
           @endif
           @if (!empty($sec['hero_secondary_cta_label']))
-            <a href="{{ $sec['hero_secondary_cta_url'] ?? '#visit-us' }}"
+            @php
+              $cta2Url = preg_replace('#^/+(https?://)#i', '$1', trim($sec['hero_secondary_cta_url'] ?? '#visit-us'));
+            @endphp
+            <a href="{{ $cta2Url }}"
+              @if (str_starts_with($cta2Url, 'http')) target="_blank" rel="noopener noreferrer" @endif
               class="btn-editorial btn-editorial-ghost-light">{{ $sec['hero_secondary_cta_label'] }}</a>
           @endif
         </div>
