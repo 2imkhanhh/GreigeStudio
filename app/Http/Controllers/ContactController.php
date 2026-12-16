@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactInquiryMail;
 use App\Models\ContactMessage;
+use App\Services\MailConfigService;
 use App\Services\SiteDataService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
@@ -18,7 +22,7 @@ class ContactController extends Controller
             'message' => ['required', 'string', 'min:10', 'max:5000'],
         ]);
 
-        ContactMessage::create([
+        $contactMessage = ContactMessage::create([
             'name' => trim($validated['name']),
             'email' => trim($validated['email']),
             'phone' => isset($validated['phone']) ? trim($validated['phone']) : null,
@@ -31,6 +35,21 @@ class ContactController extends Controller
         $phoneDisplay = $settings['phone_display'] ?? '(925) 837-1471';
         $siteName = $settings['site_name'] ?? 'Greige Studio';
 
+        if (($settings['mail_enabled'] ?? '0') === '1') {
+            $recipients = MailConfigService::parseRecipients(
+                $settings['mail_to_address'] ?? ($settings['email'] ?? '')
+            );
+
+            if (! empty($recipients)) {
+                try {
+                    MailConfigService::apply($settings);
+                    Mail::to($recipients)->send(new ContactInquiryMail($contactMessage, $siteName));
+                } catch (\Throwable $e) {
+                    Log::error('Contact inquiry email failed: ' . $e->getMessage());
+                }
+            }
+        }
+
         return redirect()
             ->to(route('contact') . '#contact-form')
             ->with(
@@ -39,4 +58,3 @@ class ContactController extends Controller
             );
     }
 }
-

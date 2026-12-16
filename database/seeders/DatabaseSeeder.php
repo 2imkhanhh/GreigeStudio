@@ -99,6 +99,18 @@ class DatabaseSeeder extends Seeder
             ['key' => 'footer_nav_title', 'group' => 'footer', 'label' => 'Tiêu đề cột Navigation', 'value' => 'Navigation', 'type' => 'text'],
             ['key' => 'footer_info_title', 'group' => 'footer', 'label' => 'Tiêu đề cột Studio Info', 'value' => 'Studio Info', 'type' => 'text'],
             ['key' => 'copyright_text', 'group' => 'footer', 'label' => 'Bản quyền cuối trang', 'value' => '© 2026 GREIGE STUDIO. All Rights Reserved.', 'type' => 'text'],
+
+            // Mail / SMTP
+            ['key' => 'mail_enabled', 'group' => 'mail', 'label' => 'Bật gửi email thông báo Contact', 'value' => '0', 'type' => 'boolean'],
+            ['key' => 'mail_to_address', 'group' => 'mail', 'label' => 'Email nhận thông báo', 'value' => 'greigestudio1102@gmail.com', 'type' => 'text'],
+            ['key' => 'mail_mailer', 'group' => 'mail', 'label' => 'Giao thức gửi Mail', 'value' => 'smtp', 'type' => 'text'],
+            ['key' => 'mail_host', 'group' => 'mail', 'label' => 'SMTP Host', 'value' => 'smtp.gmail.com', 'type' => 'text'],
+            ['key' => 'mail_port', 'group' => 'mail', 'label' => 'SMTP Port', 'value' => '587', 'type' => 'text'],
+            ['key' => 'mail_encryption', 'group' => 'mail', 'label' => 'Mã hóa SMTP', 'value' => 'tls', 'type' => 'text'],
+            ['key' => 'mail_username', 'group' => 'mail', 'label' => 'Tài khoản SMTP', 'value' => '', 'type' => 'text'],
+            ['key' => 'mail_password', 'group' => 'mail', 'label' => 'Mật khẩu SMTP / App Password', 'value' => '', 'type' => 'password'],
+            ['key' => 'mail_from_address', 'group' => 'mail', 'label' => 'Email người gửi (From)', 'value' => '', 'type' => 'text'],
+            ['key' => 'mail_from_name', 'group' => 'mail', 'label' => 'Tên người gửi (From Name)', 'value' => 'GREIGE STUDIO', 'type' => 'text'],
         ];
 
         foreach ($settings as $item) {

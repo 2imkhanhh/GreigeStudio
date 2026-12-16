@@ -10,9 +10,15 @@ const { askConfirm } = useConfirm();
 const props = defineProps({
     settings: Object,
     navigationItems: Array,
+    hasMailPassword: Boolean,
+    initialTab: {
+        type: String,
+        default: 'branding',
+    },
 });
 
-const activeTab = ref('branding');
+const activeTab = ref(props.initialTab || 'branding');
+const showMailPassword = ref(false);
 
 const getVal = (key) => props.settings?.[key]?.value || '';
 
@@ -37,6 +43,16 @@ const settingsForm = useForm({
         footer_nav_title: getVal('footer_nav_title'),
         footer_info_title: getVal('footer_info_title'),
         copyright_text: getVal('copyright_text'),
+        mail_enabled: getVal('mail_enabled') || '0',
+        mail_to_address: getVal('mail_to_address'),
+        mail_mailer: getVal('mail_mailer') || 'smtp',
+        mail_host: getVal('mail_host') || 'smtp.gmail.com',
+        mail_port: getVal('mail_port') || '587',
+        mail_encryption: getVal('mail_encryption') || 'tls',
+        mail_username: getVal('mail_username'),
+        mail_password: '',
+        mail_from_address: getVal('mail_from_address'),
+        mail_from_name: getVal('mail_from_name') || 'GREIGE STUDIO',
     },
     logo_light_file: null,
     logo_dark_file: null,
@@ -51,6 +67,7 @@ const saveSettings = () => {
             onSuccess: () => {
                 settingsForm.logo_light_file = null;
                 settingsForm.logo_dark_file = null;
+                settingsForm.values.mail_password = '';
             },
         });
 };
@@ -113,6 +130,7 @@ const tabs = [
     { id: 'contact', label: 'Liên hệ & Giờ mở cửa' },
     { id: 'maps', label: 'Google Maps' },
     { id: 'footer', label: 'Footer' },
+    { id: 'mail', label: 'Cấu hình Email' },
     { id: 'navigation', label: 'Menu điều hướng' },
 ];
 </script>
@@ -285,6 +303,131 @@ const tabs = [
                     </div>
                 </div>
 
+                <!-- Tab: Mail -->
+                <div v-show="activeTab === 'mail'" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div
+                        class="sm:col-span-2 flex items-center justify-between p-4 bg-greige-50 border border-greige-200">
+                        <div>
+                            <p class="text-sm font-medium text-greige-800">Bật gửi email thông báo khi có liên hệ mới
+                            </p>
+                            <p class="text-xs text-greige-500 mt-0.5">Khi bật, mỗi lần khách gửi form tại trang Contact
+                                sẽ tự
+                                động gửi email thông báo theo cấu hình bên dưới.</p>
+                        </div>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" :checked="settingsForm.values.mail_enabled === '1'"
+                                @change="settingsForm.values.mail_enabled = $event.target.checked ? '1' : '0'"
+                                class="w-4 h-4 text-greige-600 border-greige-300 rounded" />
+                            <span class="text-xs font-medium uppercase tracking-wider text-greige-700">
+                                {{ settingsForm.values.mail_enabled === '1' ? 'Đang bật' : 'Đang tắt' }}
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Email nhận thông báo
+                        </label>
+                        <input v-model="settingsForm.values.mail_to_address" type="text"
+                            placeholder="contact@greigestudiodanville.com, owner@gmail.com"
+                            class="w-full px-3 py-2 text-sm border border-greige-300" />
+                        <p class="text-[11px] text-greige-400 mt-1">Có thể nhập nhiều email, phân tách bằng dấu phẩy
+                            (,).</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Mailer
+                        </label>
+                        <input v-model="settingsForm.values.mail_mailer" type="text" placeholder="smtp"
+                            class="w-full px-3 py-2 text-sm border border-greige-300" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            SMTP Host
+                        </label>
+                        <input v-model="settingsForm.values.mail_host" type="text" placeholder="smtp.gmail.com"
+                            class="w-full px-3 py-2 text-sm border border-greige-300" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            SMTP Port
+                        </label>
+                        <input v-model="settingsForm.values.mail_port" type="text" placeholder="587"
+                            class="w-full px-3 py-2 text-sm border border-greige-300" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Mã hóa (Encryption)
+                        </label>
+                        <select v-model="settingsForm.values.mail_encryption"
+                            class="w-full px-3 py-2 text-sm border border-greige-300 bg-white">
+                            <option value="tls">TLS (Port 587)</option>
+                            <option value="ssl">SSL (Port 465)</option>
+                            <option value="">Không mã hóa</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Tài khoản SMTP (Username)
+                        </label>
+                        <input v-model="settingsForm.values.mail_username" type="text"
+                            placeholder="your-email@gmail.com"
+                            class="w-full px-3 py-2 text-sm border border-greige-300" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Mật khẩu SMTP / App Password
+                        </label>
+                        <div class="relative">
+                            <input v-model="settingsForm.values.mail_password"
+                                :type="showMailPassword ? 'text' : 'password'"
+                                :placeholder="hasMailPassword ? '•••••••••••• (để trống nếu giữ nguyên)' : 'Nhập mật khẩu SMTP hoặc App Password'"
+                                class="w-full px-3 py-2 pr-10 text-sm border border-greige-300" />
+                            <button type="button" @click="showMailPassword = !showMailPassword"
+                                class="absolute inset-y-0 right-0 px-3 flex items-center text-greige-500 hover:text-greige-700"
+                                :title="showMailPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'">
+                                <svg v-if="!showMailPassword" class="w-4 h-4" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                <svg v-else class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-greige-400 mt-1">
+                            Nếu dùng Gmail, hãy bật xác thực 2 bước và tạo <strong>App Password</strong>.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Email người gửi (From Address)
+                        </label>
+                        <input v-model="settingsForm.values.mail_from_address" type="email"
+                            placeholder="no-reply@greigestudiodanville.com"
+                            class="w-full px-3 py-2 text-sm border border-greige-300" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium uppercase tracking-wider text-greige-700 mb-1">
+                            Tên người gửi (From Name)
+                        </label>
+                        <input v-model="settingsForm.values.mail_from_name" type="text" placeholder="GREIGE STUDIO"
+                            class="w-full px-3 py-2 text-sm border border-greige-300" />
+                    </div>
+                </div>
+
                 <div class="pt-2 flex justify-end">
                     <button type="submit" :disabled="settingsForm.processing"
                         class="px-6 py-2.5 bg-greige-600 hover:bg-greige-700 text-white text-xs font-medium uppercase tracking-wider disabled:opacity-50">
@@ -327,7 +470,7 @@ const tabs = [
                                     <span class="font-medium text-sm text-greige-800">{{ item.label }}</span>
                                     <span class="ml-2 text-xs text-greige-500">{{ item.url }}</span>
                                     <span class="ml-2 text-[11px] px-2 py-0.5 bg-greige-100 rounded">#{{ item.sort_order
-                                    }}</span>
+                                        }}</span>
                                     <span v-if="!item.is_active"
                                         class="ml-2 text-[11px] px-2 py-0.5 bg-red-50 text-red-700 rounded">Đã ẩn</span>
                                 </div>

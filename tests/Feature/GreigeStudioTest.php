@@ -2,12 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Mail\ContactInquiryMail;
 use App\Models\ContactMessage;
 use App\Models\GalleryItem;
 use App\Models\Page;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -256,6 +261,97 @@ class GreigeStudioTest extends TestCase
             'email' => 'admin@greigestudio.com',
             'password' => 'newpassword123',
         ])->assertRedirect('/admin');
+    }
+
+    public function test_contact_form_sends_email_when_mail_enabled_and_skips_when_disabled(): void
+    {
+        Mail::fake();
+
+        // Disabled by default (mail_enabled = '0')
+        $this->post('/contact', [
+            'name' => 'Disabled Mail Guest',
+            'email' => 'disabled@example.com',
+            'message' => 'Should not send email.',
+        ])->assertRedirect();
+
+        Mail::assertNothingSent();
+
+        // Enable mail notification
+        $mailSettings = [
+            'mail_enabled' => '1',
+            'mail_to_address' => 'owner@greigestudio.com, manager@greigestudio.com',
+            'mail_host' => 'smtp.gmail.com',
+            'mail_port' => '587',
+            'mail_encryption' => 'tls',
+            'mail_username' => 'mailer@greigestudio.com',
+            'mail_password' => Crypt::encryptString('secret-app-password'),
+            'mail_from_address' => 'mailer@greigestudio.com',
+            'mail_from_name' => 'GREIGE STUDIO',
+        ];
+        foreach ($mailSettings as $key => $value) {
+            Setting::updateOrCreate(['key' => $key], ['value' => $value, 'group' => 'mail']);
+        }
+        Cache::flush();
+
+        $this->post('/contact', [
+            'name' => 'Jane Doe',
+            'email' => 'jane@example.com',
+            'phone' => '555-0199',
+            'subject' => 'Bridal Makeup',
+            'message' => 'Looking for booking availability.',
+        ])->assertRedirect()->assertSessionHas('contact_status');
+
+        Mail::assertSent(ContactInquiryMail::class, function (ContactInquiryMail $mail) {
+            return $mail->hasTo('owner@greigestudio.com')
+                && $mail->hasTo('manager@greigestudio.com')
+                && $mail->hasReplyTo('jane@example.com', 'Jane Doe');
+        });
+    }
+
+    public function test_admin_mail_settings_encrypts_password_and_preserves_when_blank(): void
+    {
+        $admin = User::where('email', 'admin@greigestudio.com')->firstOrFail();
+
+        // Save new mail password
+        $this->actingAs($admin)->put('/admin/settings', [
+            'values' => [
+                'mail_enabled' => '1',
+                'mail_to_address' => 'studio@example.com',
+                'mail_mailer' => 'smtp',
+                'mail_host' => 'smtp.gmail.com',
+                'mail_port' => '587',
+                'mail_encryption' => 'tls',
+                'mail_username' => 'studio@gmail.com',
+                'mail_password' => 'my-16-char-app-pass',
+                'mail_from_address' => 'studio@gmail.com',
+                'mail_from_name' => 'GREIGE STUDIO',
+            ],
+        ])->assertRedirect()->assertSessionHas('success');
+
+        $encrypted = Setting::where('key', 'mail_password')->value('value');
+        $this->assertNotEmpty($encrypted);
+        $this->assertNotSame('my-16-char-app-pass', $encrypted);
+        $this->assertSame('my-16-char-app-pass', Crypt::decryptString($encrypted));
+
+        // Update settings with blank mail_password -> existing encrypted password preserved
+        $this->actingAs($admin)->put('/admin/settings', [
+            'values' => [
+                'mail_enabled' => '1',
+                'mail_to_address' => 'updated@example.com',
+                'mail_password' => '',
+            ],
+        ])->assertRedirect()->assertSessionHas('success');
+
+        $this->assertSame($encrypted, Setting::where('key', 'mail_password')->value('value'));
+        $this->assertSame('updated@example.com', Setting::where('key', 'mail_to_address')->value('value'));
+
+        // Settings page masks mail_password and passes hasMailPassword = true
+        $res = $this->actingAs($admin)->get('/admin/settings?tab=mail');
+        $res->assertOk();
+        $props = $res->viewData('page')['props'];
+        $this->assertTrue($props['hasMailPassword']);
+        $this->assertSame('mail', $props['initialTab']);
+        $this->assertSame('', $props['settings']['mail_password']['value']);
     }
 }
 

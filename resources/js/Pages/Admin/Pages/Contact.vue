@@ -52,9 +52,14 @@ const savePage = () => {
             <div class="bg-white border border-greige-200 p-6 space-y-4">
                 <div class="flex items-center justify-between border-b border-greige-200 pb-3">
                     <h2 class="text-lg font-medium text-greige-800">Nội dung khối Thông tin & Form</h2>
-                    <Link href="/admin/settings" class="text-xs text-greige-600 hover:underline">
-                        Sửa Địa chỉ / SĐT / Email / Bản đồ tại Cài đặt chung →
-                    </Link>
+                    <div class="flex items-center gap-4">
+                        <Link href="/admin/settings?tab=mail" class="text-xs text-greige-600 hover:underline">
+                            Cấu hình Email nhận thông báo →
+                        </Link>
+                        <Link href="/admin/settings" class="text-xs text-greige-600 hover:underline">
+                            Sửa Địa chỉ / SĐT / Email / Bản đồ tại Cài đặt chung →
+                        </Link>
+                    </div>
                 </div>
 
                 <div class="grid sm:grid-cols-2 gap-4">
