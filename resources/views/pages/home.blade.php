@@ -64,14 +64,12 @@
             $fullUrl = MediaService::resolveUrl($item->lightbox_image_path ?: $item->image_path);
             $slot = $item->grid_slot ?: (($index % 6) + 1);
             $delayClass = $index % 3 === 1 ? 'reveal-delay-1' : ($index % 3 === 2 ? 'reveal-delay-2' : '');
-            $numLabel = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
           @endphp
           <figure class="gallery-item gallery-item-{{ $slot }} reveal {{ $delayClass }}">
             <button type="button" class="gallery-trigger"
               data-lightbox-src="{{ $fullUrl }}"
               data-lightbox-caption="{{ $item->lightbox_caption ?: $item->title }}"
               aria-label="View {{ $item->lightbox_caption ?: $item->title }} in lightbox">
-              <span class="gallery-index" aria-hidden="true">{{ $numLabel }}</span>
               <img src="{{ $thumbUrl }}" alt="{{ $item->alt_text ?: $item->title }}" class="gallery-image" loading="lazy">
               <span class="gallery-caption-bar">
                 <span>{{ $item->title }}</span>
